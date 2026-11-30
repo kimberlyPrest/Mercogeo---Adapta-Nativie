@@ -34,7 +34,7 @@
     },
     {
       "path": "04_fase-atual/specs/00-INDICE.md",
-      "classification": "template-publico",
+      "classification": "spec-fase-atual",
       "sha256": "ea32f0f57fd7c0dd1afcc6cd6ad19fcb2265297f26277ec73b32baf7da187489"
     },
     {
@@ -95,13 +95,13 @@
     {
       "path": "matriz-de-rastreabilidade.md",
       "classification": "template-publico",
-      "sha256": "2c897aadec6cace917d55b9cb8de7a2dad1e6e35b2bfe4a633be85d5a135c9bf"
+      "sha256": "MATRIZ_SHA"
     }
   ],
   "revision": {
     "date": "2026-11-30",
     "kind": "correcao-documental",
     "authorizedBy": "Paulo Romeiro (champion) — 'Vamos seguir conforme você orientou'",
-    "sourceCommit": "branch correcao-documental-2026-11-26 + aceite T2.37 (30/11/2026)"
+    "sourceCommit": "aceite da T2.37 (30/11/2026) sobre a correção documental de 26/11"
   }
 }
