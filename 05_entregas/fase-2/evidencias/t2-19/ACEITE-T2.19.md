@@ -2,7 +2,7 @@
 
 **Data:** 01/12/2026 · **SPEC:** SPEC-2-007 · **Critérios:** CA-2-13; UX-F2-007
 **Prova:** RED/GREEN-P2-007B + UX-007-REF · **Pré-condições:** T2.18 ✔
-**Preview:** 0.0.222 (`98333af`) · **Produção:** intacta em `d799613`
+**Preview:** 0.0.222 (`98333af`) · **Produção:** `d799613` (aguardando `publish`)
 
 ---
 
@@ -11,6 +11,16 @@
 > **CA-2-13:** uma composição só é homologada depois que o servidor executa a fixture assinada na versão exata e o resultado fica dentro da tolerância. A divergência é exibida e auditada.
 
 A task entrega o **caso de referência** e a **conferência**. A homologação em si é a **T2.4**, que depende deste caso (ordem C9 da spec). O caso real assinado é a **T2.28**.
+
+---
+
+## Aceite
+
+**Confirmado pelo champion em 01/12/2026:** *"Conferido, está funcionando."*
+
+Teste na tela `/administracao/modelos-orcamento`, painel de conferência da `geotecnia`.
+
+Pendente apenas a **publicação em produção**, que segue a ordem do projeto (`publish` só depois do aceite).
 
 ---
 
@@ -121,6 +131,7 @@ A paridade importa porque a regra existe duas vezes — e quem decide é a do se
 | `tsc --noEmit` | limpo |
 | QA do Skip | setup / estática / build / integrations **PASS** (`test.ran: false` — plataforma pula a suíte) |
 | Rotas | provadas **autenticadas** com token real, não 401 |
+| Aceite humano | *"Conferido, está funcionando."* — 01/12/2026 |
 
 ---
 
@@ -128,19 +139,12 @@ A paridade importa porque a regra existe duas vezes — e quem decide é a do se
 
 - **Não homologa.** Os modelos `geotecnia` e `poliureia` seguem em **rascunho**. Homologar é a **T2.4**.
 - **Não traz o caso real assinado** — é a **T2.28**.
-- **Não publica em produção** — `d799613` intacta, sem aceite do champion.
-
----
-
-## Pendente para o aceite
-
-1. **Teste do Paulo na tela:** `/administracao/modelos-orcamento` → escolher `geotecnia` → painel de conferência → "Conferir contra a planilha", esperando **8 de 8 dentro**.
-2. Publicação em produção após o aceite.
 
 ---
 
 ## Referências
 
-- PR #16 (merge `497b766`)
+- PR #16 (merge `497b766`) — entrega de código
+- PR #4 (merge `e4c4585`) — fechamento documental
 - Migrations 0060, 0061, 0062, 0063
 - Relatório da entrega: `artifacts/mercogeo-t2-19-relatorio.md`
