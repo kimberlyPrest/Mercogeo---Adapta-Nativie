@@ -20,7 +20,7 @@
     {
       "path": "04_fase-atual/fase.md",
       "classification": "fase-atual",
-      "sha256": "0cc15fe6b35972e2bcead60f1d49ea28013803c0145e401577be7bee9efba241"
+      "sha256": "ba0187b17f7513df9e4d5395c454a0dd0e04b7a813f92ebb023f30997e158af7"
     },
     {
       "path": "04_fase-atual/inventario-superficies.md",
@@ -85,23 +85,28 @@
     {
       "path": "STATUS.md",
       "classification": "template-publico",
-      "sha256": "c9b414b5bba25b0656747be8c0b6aa090e5247981177e2b8b658ce9fdfdb054d"
+      "sha256": "07c221957f560ef4e9f895b78b742cfac023218b2e8ea0b47115bfa6b8f9bbb0"
     },
     {
       "path": "changelog.md",
       "classification": "template-publico",
-      "sha256": "ff9ab33cdd1d823f1889e97682269ea6e6936a4479fa2de5e82a95bf1f094841"
+      "sha256": "05360d68487bbb31d539c5d4150d4e1890fac67d45cebc22fc8fe154a1e7dd03"
     },
     {
       "path": "matriz-de-rastreabilidade.md",
       "classification": "template-publico",
-      "sha256": "2d3d0a186fbdf71da5c0df711c498c24fa77e77d03920053101b75a7712d2b74"
+      "sha256": "cf3a3c88b4a3c729beb2c16ea1ae24b9bda0d0e1fecd5fe33bebaf5992dca221"
+    },
+    {
+      "path": "05_entregas/fase-2/evidencias/t2-19/ACEITE-T2.19.md",
+      "classification": "evidencia",
+      "sha256": "40cef2850184c9372faf51ff7ea80d1897d695e23a837278e29e6ed02644f83e"
     }
   ],
   "revision": {
-    "date": "2026-11-30",
-    "kind": "correcao-documental",
-    "authorizedBy": "Paulo Romeiro (champion) — 'Vamos seguir conforme você orientou'",
-    "sourceCommit": "aceite da T2.37 (30/11/2026) sobre a correção documental de 26/11"
+    "date": "2026-12-01",
+    "kind": "aceite",
+    "authorizedBy": "Paulo Romeiro (champion) — 'Fazer o fechamento'",
+    "sourceCommit": "aceite da T2.19 (01/12/2026); PR #16/497b766, preview 0.0.222"
   }
 }
