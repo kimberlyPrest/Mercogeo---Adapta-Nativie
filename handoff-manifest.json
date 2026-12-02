@@ -20,7 +20,7 @@
     {
       "path": "04_fase-atual/fase.md",
       "classification": "fase-atual",
-      "sha256": "86788aca18f3c948b727628fdc8cf459ac039e0f229679a24ad47de0de1ce5f3"
+      "sha256": "cbbbd6a7e433eb32e121aa19f269a9272bab1f4f7eb17ac9e5dc89fd642c1361"
     },
     {
       "path": "04_fase-atual/inventario-superficies.md",
@@ -85,17 +85,17 @@
     {
       "path": "STATUS.md",
       "classification": "template-publico",
-      "sha256": "931c46e66c736eb3654b6e2e9e88072ac2990ff8ac7e6742f0848a6f0c7ff9eb"
+      "sha256": "0984f44efc5a421a3fd27cb8cfe0a07b81cac63590797417e6a0107fc3a3de3f"
     },
     {
       "path": "changelog.md",
       "classification": "template-publico",
-      "sha256": "556080cd555302397510ebcc26393f00edd8031952ab38e9ce397b4b46a4e663"
+      "sha256": "a935ccce70da036938216db870f9e5509393d16b9a320b4e9b4fa0c8bebcc67d"
     },
     {
       "path": "matriz-de-rastreabilidade.md",
       "classification": "template-publico",
-      "sha256": "d2337166b9ed48fb51c8f4b4d4f9aa8165f2b0afefe77637196ff6ad2764f465"
+      "sha256": "d9682796b61a801c3f1d67e0aab1ccc3bdfefbd40ff41f842afc69a1f050ae22"
     },
     {
       "path": "05_entregas/fase-2/evidencias/t2-19/ACEITE-T2.19.md",
@@ -113,13 +113,18 @@
     {
       "path": "05_entregas/fase-2/evidencias/t2-21/ACEITE-T2.21.md",
       "sha256": "10a9ffa5098671d56fc7f532e102a3baf4658450bf32ebd74abd1ff302a7bffe"
+    },
+    {
+      "path": "05_entregas/fase-2/evidencias/t2-22/ACEITE-T2.22.md",
+      "classification": "aceite",
+      "sha256": "94f1fe7b5c3cfbc5671dc4a34f107fa12fa8ff7486d34944d44e7eba949d01f6"
     }
   ],
   "revision": {
-    "date": "2026-12-01",
+    "date": "2026-12-02",
     "kind": "aceite",
-    "authorizedBy": "Paulo Romeiro (champion) — 'Fazer o fechamento'",
-    "sourceCommit": "T2.21 concluída em 02/12/2026 (preview 0.0.230/85c5048)",
-    "taskCount": 22
+    "authorizedBy": "Paulo Romeiro (champion) — 'Continuar'",
+    "sourceCommit": "T2.22 concluída em 02/12/2026 (preview 0.0.236/b1fabb3)",
+    "taskCount": 23
   }
 }

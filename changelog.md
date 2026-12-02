@@ -1,3 +1,15 @@
+## 2026-12-02 — T2.22 concluída (pendências antes de confirmar ou congelar)
+
+- Pendência **derivada do estado** a cada leitura, nunca cadastrada: cadastrada vira fantasma e trava a confirmação para sempre. A coleção `dimensioning_pendencies` (migration **0065**, aditiva) guarda apenas `opened_at`, `owner` e `closed_at` — o que o estado não sabe sozinho (RNF-05).
+- **8 tipos**: `parametro_ausente`, `valor_fora_da_faixa`, `composicao_vencida`, `composicao_inativa`, `sem_homologacao`, `gate_fechado`, `reconfirmacao_aberta` **bloqueiam**; `unidade_divergente` **avisa sem bloquear**, porque a T2.21 consolida separando por unidade e o dado está correto.
+- `compareDecimal` compara decimais **em texto**, sem float: `0.30000000000000004` contra `0.3` devolve 1. Aceita vírgula.
+- **Guard provado em instância isolada antes de ligar**, como a task exige: função pura, sem `$app`, sem banco, sem rota — 13 testes. O guard não foi ligado em T2.7/T2.9 porque essas rotas ainda não existem; o gancho (`derivePendencies` + `summarizePendencies` → 409 com a lista) está pronto.
+- `pendingGuardInline.test.ts` trava a cópia inline da rota contra a lib, linha a linha, entre marcadores `GUARD-BEGIN`/`GUARD-END`. Pegou um erro real do formatador durante o trabalho.
+- Rota `GET /backend/v1/dimensioning-pendencies` provada no backend 0.0.236: oportunidade real 200 (`total 0`, `canConfirm true`), sem `opportunity` 400, sem token 401, inexistente 404.
+- Painel na aba **Dimensionamento** com tipo, campo, responsável, data de abertura e "Abrir origem".
+- **480/480**, tsc limpo, Skip 0.0.236/`b1fabb3`, PR #10.
+- **Emenda aberta:** o caso vermelho (item vencido, parâmetro ausente) está provado nos testes, **não na tela** — o ambiente tem 1 composição homologada e ela está sem pendência. Provar na tela exige massa sintética adicional.
+
 ## 2026-12-02 — T2.21 concluída (quantitativos por recurso)
 
 - Consolidação por `resource_id` + unidade em **decimal exato**: inteiro escalado, nunca float. `0.1 + 0.2` fecha em `0.3`; teste com valor acima do inteiro seguro do JS.
