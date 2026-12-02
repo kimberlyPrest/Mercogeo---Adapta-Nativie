@@ -20,7 +20,7 @@
     {
       "path": "04_fase-atual/fase.md",
       "classification": "fase-atual",
-      "sha256": "ba0187b17f7513df9e4d5395c454a0dd0e04b7a813f92ebb023f30997e158af7"
+      "sha256": "67082442d3178efa5c68f7847c4ccbdb0e8bd5ce9460338a0cfd63cdab9035e4"
     },
     {
       "path": "04_fase-atual/inventario-superficies.md",
@@ -70,7 +70,7 @@
     {
       "path": "04_fase-atual/specs/spec-2-007.md",
       "classification": "spec-fase-atual",
-      "sha256": "03056eb720de463a34ab322784f2c2e215873b5e5570ac8b1f987a57a107fc7b"
+      "sha256": "c71f9bddcf46d1a7cedd8db7f3db901a25f28c4af104b4d924066d1f9018f41f"
     },
     {
       "path": "04_fase-atual/specs/spec-2-008.md",
@@ -85,28 +85,33 @@
     {
       "path": "STATUS.md",
       "classification": "template-publico",
-      "sha256": "07c221957f560ef4e9f895b78b742cfac023218b2e8ea0b47115bfa6b8f9bbb0"
+      "sha256": "508cb3d33ff5f4b282e429a069be0fa7e57b978e68b641ee5d3d00498792b679"
     },
     {
       "path": "changelog.md",
       "classification": "template-publico",
-      "sha256": "05360d68487bbb31d539c5d4150d4e1890fac67d45cebc22fc8fe154a1e7dd03"
+      "sha256": "9755911cdb2a84b121f1c1319310a91bd731e16904ab49042125e21da7ba3494"
     },
     {
       "path": "matriz-de-rastreabilidade.md",
       "classification": "template-publico",
-      "sha256": "cf3a3c88b4a3c729beb2c16ea1ae24b9bda0d0e1fecd5fe33bebaf5992dca221"
+      "sha256": "ed9cecf672679b7068ffda9b23d6a6a3e9992093299fe169f2f0c4634dc9f396"
     },
     {
       "path": "05_entregas/fase-2/evidencias/t2-19/ACEITE-T2.19.md",
       "classification": "evidencia",
-      "sha256": "40cef2850184c9372faf51ff7ea80d1897d695e23a837278e29e6ed02644f83e"
+      "sha256": "6578a59e5b4fd52c7a829c2e53b67a242a9baf58903c29dc8eee842b877bf5d8"
+    },
+    {
+      "path": "05_entregas/fase-2/evidencias/t2-4/ACEITE-T2.4.md",
+      "sha256": "6efc6539b921c007719201dd9d94a88fe3722dfd593006300b30301df6b2a955"
     }
   ],
   "revision": {
     "date": "2026-12-01",
     "kind": "aceite",
     "authorizedBy": "Paulo Romeiro (champion) — 'Fazer o fechamento'",
-    "sourceCommit": "aceite da T2.19 (01/12/2026); PR #16/497b766, preview 0.0.222"
+    "sourceCommit": "T2.4 concluída em 02/12/2026 (preview 0.0.228/0b5a575)",
+    "taskCount": 20
   }
 }
