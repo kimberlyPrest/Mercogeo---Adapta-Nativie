@@ -125,14 +125,40 @@ pendência — o caso verde, com dado de verdade.
 - Painel ligado na aba **Dimensionamento** do card
 - `src/lib/pendingGuard.test.ts` (13) + `src/lib/pendingGuardInline.test.ts` (3)
 
-## Limite declarado do aceite
+## O caso vermelho, provado NA TELA (02/12, 0.0.239/`3cb29d2`)
 
-**O caso vermelho está provado nos testes, não na tela.** O ambiente tem 1
-composição homologada (`COMP-TESTE-01`) e a solução dela está sem pendência, de
-modo que o painel abre no estado verde. Provar na tela exige massa sintética
-adicional (item vencido, recurso repetido), no mesmo caminho da migration 0061.
+O painel verde sozinho não prova o CA-2-15 — um painel que só sabe dizer "está
+tudo bem" não serve. Criada massa sintética identificada pela **migration 0066**
+(família `sintetica-t222`, códigos `SINT-T222-*`, fixture `FIXTURE-SINTETICA-T2.22`):
 
-Registrar isso como emenda, não como pendência silenciosa.
+| Composição | O que provoca |
+|---|---|
+| `SINT-T222-VENCIDA` | `area` obrigatória sem valor → `parametro_ausente`; vence em 3 dias |
+| `SINT-T222-SEM-PARAM` | `profundidade` obrigatória sem valor → `parametro_ausente` |
+
+Solução montada com as duas na oportunidade `t4ck3kou974huwc`. O painel mostrou:
+
+```
+2 pendência(s) impedem confirmar ou congelar.        canConfirm: false
+[parametro_ausente] campo: area          dono: Engenharia   aberta em 02/12/2026
+[parametro_ausente] campo: profundidade  dono: Engenharia   aberta em 02/12/2026
+```
+
+Na tela: tipo, campo, mensagem legível, responsável, data de abertura e o link
+**"Abrir origem"** por linha.
+
+**O ciclo fechou.** Trocada a solução de volta para a composição válida, a mesma
+rota devolveu `total: 0`, `canConfirm: true` e `tracking: {created: 0, closed: 2}`
+— as pendências fecharam **sozinhas** quando a causa desapareceu, que é
+exatamente o comportamento que o desenho derivado se propõe a ter.
+
+**De quebra, provou a T2.21 na tela:** o recurso `R-AREIA` somou
+`1000 × 1.5 = 1500` + `500 × 1.5 = 750` = **2250 kg**, com a origem das duas
+parcelas visível na mesma linha.
+
+**Massa removida pela migration 0067** — fixture não sobrevive ao aceite. A
+solução da oportunidade voltou para `geotecnia`/`COMP-TESTE-01`, conferida por
+rota. O rastreio de abertura/fechamento foi preservado como evidência do CA-2-15.
 
 ## O que falta para fechar a task
 
