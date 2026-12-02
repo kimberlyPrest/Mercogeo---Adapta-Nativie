@@ -90,7 +90,6 @@ function rodar(entrada: {
   matrizPermite?: boolean
   semLinhaNaMatriz?: boolean
   id?: string
-  referenceCaseId?: string
 }): Resposta {
   const dados: Versao = { ...VERSAO_COMPLETA, ...entrada.versao }
   const versaoAtual = registro(dados)
@@ -117,7 +116,6 @@ function rodar(entrada: {
         const alvo = /code = '([^']*)'/.exec(filtro)
         return unidades.filter((u) => u.getString('code') === (alvo ? alvo[1] : ''))
       }
-      if (colecao === 'budget_reference_cases') return casos
       if (colecao === 'role_permissions') {
         if (entrada.semLinhaNaMatriz) return []
         return [{ getBool: (campo: string) => (campo === 'can_edit' ? (entrada.matrizPermite ?? true) : false) }]
@@ -154,12 +152,7 @@ function rodar(entrada: {
           id: 'usuario_teste',
           getString: (campo: string) => (campo === 'role' ? (entrada.role ?? 'engenharia') : ''),
         },
-        requestInfo: () => ({
-          body: {
-            id: entrada.id ?? dados.id,
-            reference_case_id: entrada.referenceCaseId ?? 'ccccccccccccccc',
-          },
-        }),
+        requestInfo: () => ({ body: { id: entrada.id ?? dados.id } }),
         json,
         badRequestError: (m: string) => {
           resposta.status = 400
@@ -188,35 +181,35 @@ const casoAprovado: Caso = {
 }
 
 describe('T2.4 — homologar versão de composição', () => {
-  it('homologa um rascunho completo com caso de referência aprovado', () => {
+  it('homologa um rascunho completo com fixture registrada', () => {
     const r = rodar({ casos: [casoAprovado] })
     expect(r.status).toBe(200)
     expect(r.corpo?.status).toBe('homologado')
     expect(r.corpo?.code).toBe('geotecnia')
-    expect((r.corpo?.referenceCase as Record<string, unknown>)?.id).toBe(casoAprovado.id)
+    expect(r.corpo?.fixtureRef).toBe('FX-GEO-002')
   })
 
   it('Comercial recebe 403 (não escreve)', () => {
-    const r = rodar({ role: 'comercial', casos: [casoAprovado] })
+    const r = rodar({ role: 'comercial' })
     expect(r.status).toBe(403)
     expect(r.corpo).toBeNull()
   })
 
   it('versão já homologada não se homologa de novo', () => {
-    const r = rodar({ versao: { status: 'homologado' }, casos: [casoAprovado] })
+    const r = rodar({ versao: { status: 'homologado' } })
     expect(r.status).toBe(400)
     expect(r.corpo).toBeNull()
     expect(r.mensagem).toContain('ja esta homologada')
   })
 
   it('versão inativa não volta por homologação — o caminho é nova versão', () => {
-    const r = rodar({ versao: { status: 'inativo' }, casos: [casoAprovado] })
+    const r = rodar({ versao: { status: 'inativo' } })
     expect(r.status).toBe(400)
     expect(r.mensagem).toContain('nova versao')
   })
 
   it('contrato incompleto nega com o campo exato, não "erro genérico"', () => {
-    const r = rodar({ versao: { fixture_ref: '' }, casos: [casoAprovado] })
+    const r = rodar({ versao: { fixture_ref: '' } })
     expect(r.status).toBe(400)
     expect(r.corpo?.reason).toBe('contract_incomplete')
     const faltando = (r.corpo?.missing ?? []) as Array<{ field: string }>
@@ -234,7 +227,7 @@ describe('T2.4 — homologar versão de composição', () => {
   })
 
   it('unidade de saída não homologada impede homologar', () => {
-    const r = rodar({ versao: { output_unit: 'xyz' }, casos: [casoAprovado] })
+    const r = rodar({ versao: { output_unit: 'xyz' } })
     expect(r.status).toBe(400)
     const faltando = (r.corpo?.missing ?? []) as Array<{ field: string; reason: string }>
     expect(faltando.some((f) => f.field === 'output_unit' && f.reason === 'unit_not_homologado')).toBe(
@@ -242,53 +235,34 @@ describe('T2.4 — homologar versão de composição', () => {
     )
   })
 
-  it('sem caso de referência escolhido a homologação é negada (CA-2-13)', () => {
-    const r = rodar({ casos: [casoAprovado], referenceCaseId: '' })
+  it('sem fixture a homologação é negada (SPEC-2-002 §rotas)', () => {
+    const r = rodar({ versao: { fixture_ref: '' } })
     expect(r.status).toBe(400)
-    expect(r.corpo?.reason).toBe('reference_case_required')
+    expect(r.corpo?.reason).toBe('contract_incomplete')
+    const faltando = (r.corpo?.missing ?? []) as Array<{ field: string }>
+    expect(faltando.map((f) => f.field)).toContain('fixture_ref')
   })
 
-  it('caso escolhido inexistente é negado', () => {
-    const r = rodar({ casos: [casoAprovado], referenceCaseId: 'zzzzzzzzzzzzzzz' })
-    expect(r.status).toBe(409)
-    expect(r.corpo?.reason).toBe('reference_case_not_found')
-  })
-
-  it('caso de OUTRA versão não homologa esta (vínculo não vira atalho)', () => {
-    const r = rodar({
-      casos: [{ ...casoAprovado }],
-      versao: { version: 3 },
-    })
-    expect(r.status).toBe(409)
-    expect(r.corpo?.reason).toBe('reference_case_mismatch')
-  })
-
-  it('caso de referência reprovado não autoriza homologar', () => {
-    const r = rodar({ casos: [{ ...casoAprovado, status: 'reprovado' }] })
-    expect(r.status).toBe(409)
-    expect(r.corpo?.reason).toBe('reference_case_not_approved')
-    const casos = (r.corpo?.cases ?? []) as Array<{ status: string }>
-    expect(casos[0].status).toBe('reprovado')
-  })
-
-  it('caso pendente (nunca executado) também não autoriza', () => {
-    const r = rodar({ casos: [{ ...casoAprovado, status: 'pendente' }] })
-    expect(r.status).toBe(409)
+  it('a resposta e a auditoria registram a fixture, não um caso de modelo', () => {
+    const r = rodar({})
+    expect(r.status).toBe(200)
+    expect(r.corpo?.fixtureRef).toBe('FX-GEO-002')
+    expect(r.corpo?.referenceCase).toBeUndefined()
   })
 
   it('matriz sem permissão de editar em Modelos nega com 403', () => {
-    const r = rodar({ matrizPermite: false, casos: [casoAprovado] })
+    const r = rodar({ matrizPermite: false })
     expect(r.status).toBe(403)
     expect(r.mensagem).toContain('matriz de permissoes')
   })
 
   it('ausência de linha na matriz não vira permissão', () => {
-    const r = rodar({ semLinhaNaMatriz: true, casos: [casoAprovado] })
+    const r = rodar({ semLinhaNaMatriz: true })
     expect(r.status).toBe(403)
   })
 
   it('admin passa mesmo sem linha na matriz', () => {
-    const r = rodar({ role: 'admin', semLinhaNaMatriz: true, casos: [casoAprovado] })
+    const r = rodar({ role: 'admin', semLinhaNaMatriz: true })
     expect(r.status).toBe(200)
   })
 
