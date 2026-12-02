@@ -1,3 +1,13 @@
+## 2026-12-02 — T2.4 concluída (homologar composição)
+
+- `POST /backend/v1/compositions/homologate` e `GET /backend/v1/compositions/usable`, que a SPEC-2-002 exigia e o código não tinha.
+- Homologar exige contrato completo (o `missing` lista **todos** os campos), unidade homologada e `fixture_ref`; a versão anterior do mesmo código vira `inativo`.
+- Utilizáveis = homologada + família + vigente em **data civil de America/Sao_Paulo**. Rascunho, inativo e vencido nunca aparecem; os fora de janela vêm com o motivo.
+- **Corrigido no caminho:** a página `/biblioteca` ficava em branco por TDZ (`loadUsable` usado antes da declaração). Build, `tsc` e QA do Skip passavam; só o navegador mostrava. Corrigido em 0.0.226.
+- **Correção mínima:** a primeira versão exigia `reference_case_id` do modelo de orçamento — artefato de outra entidade, que impedia o caminho feliz. Removido; a fixture é da composição.
+- Prova real: `COMP-TESTE-01 v1` homologada e listada como utilizável; re-homologar 400; família errada 0; Comercial 403. 426/426 testes.
+- **Emenda aberta:** `composition_fixtures` não existe (a SPEC manda registrar emenda antes de implementar).
+
 # Histórico operacional
 
 ## 2026-12-01 — T2.19 concluída (caso de referência: conferir o modelo antes de homologar)
