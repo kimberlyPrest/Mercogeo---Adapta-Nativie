@@ -11,6 +11,7 @@
 - **Caso vermelho provado NA TELA** (0.0.239/`3cb29d2`): massa sintética da migration 0066 (família `sintetica-t222`). Solução com 2 composições → painel mostrou "2 pendência(s) impedem confirmar ou congelar", `canConfirm: false`, com campo, dono, data e "Abrir origem". Voltando a solução válida, `closed: 2` e `canConfirm: true` — as pendências fecharam sozinhas.
 - **De quebra provou a T2.21**: R-AREIA somou 1500 + 750 = 2250 kg com origem das duas parcelas na mesma linha.
 - **Massa removida pela 0067** — fixture não sobrevive ao aceite; solução da oportunidade restaurada para `geotecnia`/`COMP-TESTE-01`, conferida por rota.
+- **ACEITE do Paulo em 02/12/2026** (preview 0.0.240/`2891ccd`). Fase 2 em **22/37**.
 
 ## 2026-12-02 — T2.21 concluída (quantitativos por recurso)
 
