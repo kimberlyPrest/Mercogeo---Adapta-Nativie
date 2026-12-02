@@ -9,6 +9,7 @@ import {
   type SolutionItemPayload,
 } from '@/services/dimensioningSolutions'
 import { getErrorMessage } from '@/lib/pocketbase/errors'
+import { consolidar, type ConsolidationResult } from '@/lib/dimensioningConsolidation'
 
 // T2.20 — montar a solução técnica com várias composições (SPEC-2-008).
 //
@@ -28,6 +29,7 @@ type ItemEmMontagem = {
   output_unit: string
   family: string
   justification: string
+  quantity: string
 }
 
 const inputBase =
@@ -52,6 +54,12 @@ export default function SolutionBuilder({ opportunityId }: { opportunityId: stri
   const [familia, setFamilia] = useState('')
   const [adicionando, setAdicionando] = useState('')
   const [mostrarErros, setMostrarErros] = useState(false)
+  // Recursos de cada versão, lidos do snapshot que o servidor gravou (T2.20).
+  // A tela não inventa coeficiente: o que não está no snapshot não é somado.
+  const [snapshotItens, setSnapshotItens] = useState<Record<string, unknown>>({})
+  // Prazo e jornada alimentam a equipe (C15). Editáveis e visíveis no cálculo.
+  const [prazoDias, setPrazoDias] = useState('')
+  const [jornadaHoras, setJornadaHoras] = useState('8')
 
   const carregar = useCallback(async () => {
     setCarregando(true)
@@ -62,6 +70,17 @@ export default function SolutionBuilder({ opportunityId }: { opportunityId: stri
       ])
       setSolucao(respostaSolucao.solution)
       setUtilizaveis(respostaUtilizaveis.items)
+      const recursos: Record<string, unknown> = {}
+      const snap = respostaSolucao.solution?.snapshot ?? {}
+      for (const chave in snap) {
+        try {
+          const bruto = snap[chave].resources
+          recursos[chave] = typeof bruto === 'string' ? JSON.parse(bruto) : bruto
+        } catch {
+          recursos[chave] = []
+        }
+      }
+      setSnapshotItens(recursos)
       setErroCarga(null)
 
       const salva = respostaSolucao.solution
@@ -77,6 +96,7 @@ export default function SolutionBuilder({ opportunityId }: { opportunityId: stri
               output_unit: i.output_unit,
               family: i.family,
               justification: i.justification,
+              quantity: i.quantity ?? '',
             })),
         )
         setFamilia(salva.family)
@@ -131,6 +151,7 @@ export default function SolutionBuilder({ opportunityId }: { opportunityId: stri
         output_unit: escolhida.outputUnit,
         family: escolhida.family,
         justification: '',
+        quantity: '',
       },
     ])
     setAdicionando('')
@@ -157,6 +178,35 @@ export default function SolutionBuilder({ opportunityId }: { opportunityId: stri
       atual.map((i) => (i.composition_version_id === id ? { ...i, justification: texto } : i)),
     )
   }
+
+  const definirQuantidade = (id: string, texto: string) => {
+    setItens((atual) =>
+      atual.map((i) => (i.composition_version_id === id ? { ...i, quantity: texto } : i)),
+    )
+  }
+
+  // T2.21: consolidação por recurso + unidade, decimal exato, com origem de
+  // cada parcela. Roda no cliente sobre o que está na tela; a soma é exata
+  // porque usa inteiro escalado, não float.
+  const consolidacao: ConsolidationResult = useMemo(
+    () =>
+      consolidar({
+        items: itens.map((i) => ({
+          order: itens.indexOf(i) + 1,
+          code: i.code,
+          version: i.version,
+          quantity: i.quantity.trim() === '' ? null : i.quantity,
+          quantity_unit: i.output_unit,
+          // recursos vêm do snapshot gravado pelo servidor (T2.20)
+          resources: (snapshotItens[i.composition_version_id] ?? []) as Array<{
+            id: string
+            unit: string
+            coefficient: string
+          }>,
+        })),
+      }),
+    [itens, snapshotItens],
+  )
 
   const problemas = useMemo(() => {
     const mapa = new Map<string, string>()
@@ -190,6 +240,8 @@ export default function SolutionBuilder({ opportunityId }: { opportunityId: stri
       const payload: SolutionItemPayload[] = itens.map((i) => ({
         composition_version_id: i.composition_version_id,
         justification: i.justification.trim(),
+        quantity: i.quantity.trim() === '' ? null : i.quantity.trim(),
+        quantity_unit: i.output_unit,
       }))
       const resultado = await saveSolution({
         opportunity_id: opportunityId,
@@ -394,6 +446,35 @@ export default function SolutionBuilder({ opportunityId }: { opportunityId: stri
                     )}
                   </div>
 
+                  <div className="mt-2 flex flex-wrap items-end gap-2">
+                    <div className="w-[180px]">
+                      <label
+                        className="block text-[12px] font-semibold text-mg-ink"
+                        htmlFor={`qtd-${item.composition_version_id}`}
+                      >
+                        Quantidade *
+                      </label>
+                      <div className="flex items-center gap-1.5">
+                        <input
+                          id={`qtd-${item.composition_version_id}`}
+                          type="text"
+                          inputMode="decimal"
+                          value={item.quantity}
+                          onChange={(event) =>
+                            definirQuantidade(item.composition_version_id, event.target.value)
+                          }
+                          disabled={somenteLeitura}
+                          placeholder="0"
+                          className={`${inputBase} ${inputOk} mt-0`}
+                        />
+                        <span className="text-[12px] text-mg-muted">{item.output_unit}</span>
+                      </div>
+                    </div>
+                    <p className="pb-2 text-[11px] text-mg-muted">
+                      Quanto este serviço produz. Sem número, ele não entra no total.
+                    </p>
+                  </div>
+
                   <label
                     className="mt-2 block text-[12px] font-semibold text-mg-ink"
                     htmlFor={idJustificativa}
@@ -462,6 +543,148 @@ export default function SolutionBuilder({ opportunityId }: { opportunityId: stri
                   lista.
                 </p>
               )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {itens.length > 0 && (
+        <div className={cardClass}>
+          <h4 className="text-[14px] font-bold text-mg-ink">Quantitativos por recurso</h4>
+          <p className="mt-1 text-[12px] text-mg-muted">
+            Soma exata das parcelas de cada recurso. Sem custo e sem preço — esta etapa só
+            consolida material e mão de obra.
+          </p>
+
+          {consolidacao.pendencias.length > 0 && (
+            <div
+              className="mt-3 rounded-[10px] border border-mg-warn bg-mg-warn-bg p-3 text-[12px] text-mg-warn"
+              role="alert"
+            >
+              <p className="font-semibold">
+                {consolidacao.pendencias.length}{' '}
+                {consolidacao.pendencias.length === 1
+                  ? 'pendência impede o total'
+                  : 'pendências impedem o total'}
+                :
+              </p>
+              <ul className="mt-1 list-disc pl-4">
+                {consolidacao.pendencias.slice(0, 6).map((p, indice) => (
+                  <li key={`${p.tipo}-${p.item}-${indice}`}>{p.mensagem}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {consolidacao.resources.length === 0 && consolidacao.pendencias.length === 0 && (
+            <p className="mt-3 text-[12px] text-mg-muted" role="status">
+              Nenhum recurso a consolidar: as composições escolhidas não declaram recursos.
+            </p>
+          )}
+
+          {consolidacao.resources.length > 0 && (
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full text-left text-[12px]">
+                <thead>
+                  <tr className="border-b border-mg-line text-mg-muted">
+                    <th className="py-2 pr-3 font-semibold">Recurso</th>
+                    <th className="py-2 pr-3 text-right font-semibold">Total</th>
+                    <th className="py-2 pr-3 font-semibold">Unidade</th>
+                    <th className="py-2 font-semibold">Origem</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {consolidacao.resources.map((recurso) => (
+                    <tr key={recurso.resource_id} className="border-b border-mg-line/60">
+                      <td className="py-2 pr-3 font-medium text-mg-ink">{recurso.resource_id}</td>
+                      <td className="py-2 pr-3 text-right font-bold text-mg-ink">
+                        {recurso.total}
+                      </td>
+                      <td className="py-2 pr-3 text-mg-muted">{recurso.unit}</td>
+                      <td className="py-2 text-mg-muted">
+                        {recurso.parcelas
+                          .map(
+                            (p) =>
+                              `item ${p.item} (${p.composition}): ${p.quantity} × ${p.coefficient} = ${p.value}`,
+                          )
+                          .join(' · ')}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+
+          {consolidacao.divergent.length > 0 && (
+            <div
+              className="mt-3 rounded-[10px] border border-mg-crit-line bg-mg-crit-bg p-3 text-[12px] text-mg-crit"
+              role="alert"
+            >
+              <p className="font-semibold">Unidades diferentes — não somadas de propósito:</p>
+              <ul className="mt-1 list-disc pl-4">
+                {consolidacao.divergent.map((d) => (
+                  <li key={d.resource_id}>
+                    {d.resource_id}:{' '}
+                    {d.porUnidade.map((u) => `${u.total} ${u.unit}`).join(' + ')} (itens{' '}
+                    {d.porUnidade.flatMap((u) => u.items).join(', ')})
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-1">{consolidacao.divergent[0].aviso}</p>
+            </div>
+          )}
+
+          {consolidacao.hours.length > 0 && (
+            <div className="mt-4">
+              <p className="text-[12px] font-semibold text-mg-ink">Horas por cargo</p>
+              <ul className="mt-1 text-[12px] text-mg-muted">
+                {consolidacao.hours.map((h) => (
+                  <li key={h.role}>
+                    {h.role}: <strong className="text-mg-ink">{h.totalHours} h</strong>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-[12px] text-mg-muted">
+                Equipe:{' '}
+                {consolidacao.team.people === null ? (
+                  <span className="text-mg-warn">informe prazo e jornada para calcular</span>
+                ) : (
+                  <strong className="text-mg-ink">
+                    {consolidacao.team.people}{' '}
+                    {consolidacao.team.people === 1 ? 'pessoa' : 'pessoas'}
+                  </strong>
+                )}
+              </p>
+              <p className="mt-1 text-[11px] text-mg-muted">{consolidacao.team.formula}</p>
+              <div className="mt-2 flex flex-wrap items-end gap-3">
+                <div className="w-[140px]">
+                  <label className="block text-[11px] font-semibold text-mg-ink" htmlFor="prazo-dias">
+                    Prazo (dias)
+                  </label>
+                  <input
+                    id="prazo-dias"
+                    type="number"
+                    min={0}
+                    value={prazoDias}
+                    onChange={(event) => setPrazoDias(event.target.value)}
+                    className={`${inputBase} ${inputOk} mt-0`}
+                  />
+                </div>
+                <div className="w-[160px]">
+                  <label className="block text-[11px] font-semibold text-mg-ink" htmlFor="jornada-h">
+                    Jornada (h/dia)
+                  </label>
+                  <input
+                    id="jornada-h"
+                    type="number"
+                    min={0}
+                    value={jornadaHoras}
+                    onChange={(event) => setJornadaHoras(event.target.value)}
+                    className={`${inputBase} ${inputOk} mt-0`}
+                  />
+                </div>
+              </div>
             </div>
           )}
         </div>

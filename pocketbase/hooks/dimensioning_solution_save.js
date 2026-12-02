@@ -232,6 +232,24 @@ routerAdd(
         )
       }
 
+      // T2.21: quantidade produzida pelo item. Fica null quando nao informada -
+      // ausencia e PENDENCIA na consolidacao, nunca zero (zero inventaria um
+      // quantitativo que ninguem mediu).
+      const quantidadeBruta =
+        typeof bruto.quantity === 'string' ? bruto.quantity.trim() : ''
+      let quantidade = null
+      if (quantidadeBruta !== '') {
+        if (!/^-?\d+([.,]\d{1,12})?$/.test(quantidadeBruta)) {
+          return recusar(
+            400,
+            'quantity_invalid',
+            'A quantidade do item ' + posicao + ' nao e numerica.',
+            { field: 'items[' + i + '].quantity', position: posicao },
+          )
+        }
+        quantidade = quantidadeBruta.replace(',', '.')
+      }
+
       itens.push({
         order: posicao,
         composition_version_id: versionId,
@@ -240,6 +258,8 @@ routerAdd(
         family: familiaVersao,
         output_unit: versao.getString('output_unit'),
         justification: justificativa,
+        quantity: quantidade,
+        quantity_unit: quantidade === null ? null : versao.getString('output_unit'),
       })
 
       // snapshot do conteudo da versao escolhida: a versao pode ser inativada

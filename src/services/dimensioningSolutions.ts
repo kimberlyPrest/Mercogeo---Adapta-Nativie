@@ -15,6 +15,9 @@ export type SolutionItem = {
   family: string
   output_unit: string
   justification: string
+  /** T2.21: quantidade produzida pelo item. Ausente é pendência, não zero. */
+  quantity?: string | null
+  quantity_unit?: string | null
 }
 
 export type SolutionSnapshotEntry = {
@@ -80,6 +83,9 @@ export type SolutionError = {
 export type SolutionItemPayload = {
   composition_version_id: string
   justification: string
+  /** Quantidade produzida pelo item (T2.21). Ausente é pendência, não zero. */
+  quantity?: string | null
+  quantity_unit?: string | null
 }
 
 export const getSolution = (opportunityId: string) =>
