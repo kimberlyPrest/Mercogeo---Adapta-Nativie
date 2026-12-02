@@ -1,3 +1,15 @@
+## 2026-12-02 — T2.21 concluída (quantitativos por recurso)
+
+- Consolidação por `resource_id` + unidade em **decimal exato**: inteiro escalado, nunca float. `0.1 + 0.2` fecha em `0.3`; teste com valor acima do inteiro seguro do JS.
+- **Origem por parcela**: todo total aponta item → composição → quantidade × coeficiente → valor.
+- **Mesmo recurso em unidades diferentes não soma** — separado com aviso. Somar kg com m seria erro silencioso.
+- **Ausência é pendência, nunca zero.**
+- Horas por cargo somadas e **equipe = ceil(horas ÷ (prazo × jornada))** (C15), com prazo e jornada editáveis e a fórmula visível.
+- Sem custo, preço ou BDI.
+- Campo de quantidade no item da solução; painel de consolidado com tabela Recurso/Total/Unidade/Origem.
+- 22 testes novos, **464/464**. Skip 0.0.230/`85c5048`, PR #9.
+- **Registrado:** `GET /compositions/{id}` e `POST /compositions/simulate` (T2.18) respondem 400 no preview por `require` de lib local — QA não detecta; correção própria pendente.
+
 ## 2026-12-02 — T2.20 concluída (solução técnica multi-item)
 
 - `dimensioning_runs` criada pela migration 0064 — a coleção que a SPEC-2-003 previa e que **não existia** em nenhuma das 63 migrations aplicadas.
