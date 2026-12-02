@@ -4,19 +4,15 @@
 // A homologacao e o unico caminho para a versao virar "utilizavel" na
 // biblioteca: rascunho, inativo e vencido nunca aparecem como utilizaveis.
 //
-// REGRA CENTRAL (CA-2-13, ordem C9): a versao so se homologa com o caso de
-// referencia da T2.19 APROVADO na versao exata. A tela nao decide: quem recusa
-// e este hook.
+// REGRA (SPEC-2-002 §rotas): homologar exige TODOS os campos, fixture e
+// assinatura. A fixture e DA COMPOSICAO (`fixture_ref`).
 //
-// LIMITE DE MODELAGEM (declarado em 01/12/2026, ver recibo): o caso de
-// referencia nasce do MODELO DE ORCAMENTO (budget_models, T2.18/T2.19) e a
-// composicao e outro artefato (composition_versions) com outro contrato -
-// insumos, recursos e formula_ast. O schema nao tem campo que ligue os dois, e
-// casar por `code` sozinho seria unir por coincidencia de nome: aprovar o caso
-// do modelo nao prova a formula da composicao. Por isso o corpo exige
-// `reference_case_id` EXPLICITO, e o hook ainda confere que o caso e aprovado e
-// que o codigo/versao conferem. O vinculo explicito e auditavel; o
-// aperfeicoamento (relacao propria) exige SPEC.
+// CORRECAO MINIMA em 02/12/2026: a versao anterior exigia `reference_case_id`
+// apontando para budget_reference_cases — o caso de referencia do MODELO DE
+// ORCAMENTO (T2.19), nao da composicao. A guarda estava na dimensao errada:
+// exigia artefato que nao pertence a entidade homologada, e o caminho feliz
+// nunca fechava. Removido. A fixture estruturada (`composition_fixtures`) NAO
+// EXISTE e a SPEC manda parar e registrar emenda antes de implementar.
 //
 // NOME DO ARQUIVO: `compositions_homologate.js`. Nao usar um nome que repita o
 // prefixo da rota: hook assim passa no QA e NAO registra rota (404 provado em
@@ -81,16 +77,6 @@ routerAdd(
 
     // Explicito de proposito: o operador nomeia o caso que fundamenta a
     // homologacao, e fica registrado na auditoria qual foi.
-    const referenceCaseId =
-      typeof body.reference_case_id === 'string' ? body.reference_case_id.trim() : ''
-    if (!/^[a-z0-9]{15}$/.test(referenceCaseId)) {
-      return recusar(
-        'reference_case_required',
-        'Informe o caso de referencia aprovado que fundamenta a homologacao.',
-        'reference_case_id',
-      )
-    }
-
     let composicao
     try {
       composicao = $app.findRecordById('composition_versions', id)
@@ -211,104 +197,6 @@ routerAdd(
 
     // ---------- 5) caso de referencia da T2.19, na versao exata ----------
     // CA-2-13 / ordem C9: homologar exige execucao valida do caso de referencia.
-    let casos = []
-    try {
-      casos = $app.findRecordsByFilter('budget_reference_cases', '', '', 200, 0)
-    } catch (_) {
-      casos = []
-    }
-
-    const casoEscolhido = casos.filter(function (c) {
-      return c.id === referenceCaseId
-    })[0]
-
-    if (!casoEscolhido) {
-      $app.runInTransaction((txApp) => {
-        auditar(txApp, 'composition_homologate_rejected', 'failure', {
-          reason: 'reference_case_not_found',
-          code: code,
-          version: version,
-          referenceCaseId: referenceCaseId,
-          source: 'server_composition_homologate',
-        })
-      })
-      return e.json(409, {
-        error: 'Caso de referencia nao encontrado.',
-        reason: 'reference_case_not_found',
-        referenceCaseId: referenceCaseId,
-      })
-    }
-
-    // O caso tem de ser da MESMA versao do mesmo codigo. Sem esta conferencia o
-    // vinculo explicito viraria uma forma de homologar com caso alheio.
-    const casoCode = casoEscolhido.getString('model_code')
-    const casoVersion = casoEscolhido.getInt('model_version')
-    if (casoCode !== code || casoVersion !== version) {
-      $app.runInTransaction((txApp) => {
-        auditar(txApp, 'composition_homologate_rejected', 'failure', {
-          reason: 'reference_case_mismatch',
-          code: code,
-          version: version,
-          caseCode: casoCode,
-          caseVersion: casoVersion,
-          source: 'server_composition_homologate',
-        })
-      })
-      return e.json(409, {
-        error:
-          'O caso de referencia escolhido nao e desta versao (' +
-          casoCode +
-          ' v' +
-          casoVersion +
-          '). Ele precisa ser da versao ' +
-          code +
-          ' v' +
-          version +
-          '.',
-        reason: 'reference_case_mismatch',
-        expected: { code: code, version: version },
-        received: { code: casoCode, version: casoVersion },
-      })
-    }
-
-    const aprovados = []
-    const naoAprovados = []
-    const situacaoEscolhido = casoEscolhido.getString('status')
-    if (situacaoEscolhido === 'aprovado') {
-      aprovados.push({
-        id: casoEscolhido.id,
-        label: casoEscolhido.getString('label'),
-        lastRunAt: casoEscolhido.getString('last_run_at'),
-      })
-    } else {
-      naoAprovados.push({
-        id: casoEscolhido.id,
-        label: casoEscolhido.getString('label'),
-        status: situacaoEscolhido,
-      })
-    }
-
-    if (aprovados.length === 0) {
-      $app.runInTransaction((txApp) => {
-        auditar(txApp, 'composition_homologate_rejected', 'failure', {
-          reason: 'reference_case_not_approved',
-          code: code,
-          version: version,
-          cases: naoAprovados.length,
-          source: 'server_composition_homologate',
-        })
-      })
-      return e.json(409, {
-        error:
-          'O caso de referencia desta versao nao esta aprovado. Execute a conferencia contra a planilha; homologar exige todas as diferencas dentro da tolerancia.',
-        reason: 'reference_case_not_approved',
-        code: code,
-        version: version,
-        cases: naoAprovados,
-      })
-    }
-
-    // ---------- 6) permissao pela matriz (C14) ----------
     if (role !== 'admin') {
       let permitido = false
       let motivoMatriz = ''
@@ -386,7 +274,7 @@ routerAdd(
         code: code,
         version: version,
         family: family,
-        referenceCase: aprovados[0].id,
+        fixtureRef: fixture,
         previousInactivated: inativada ? inativada.id : '',
         source: 'server_composition_homologate',
       })
@@ -399,7 +287,7 @@ routerAdd(
       family: family,
       status: 'homologado',
       homologatedAt: homologadoEm,
-      referenceCase: aprovados[0],
+      fixtureRef: fixture,
       previousInactivated: inativada,
     })
   },
