@@ -20,7 +20,7 @@
     {
       "path": "04_fase-atual/fase.md",
       "classification": "fase-atual",
-      "sha256": "8f14dc3057817cbf51b65ad6dfec7eb3524cbc18dc9d323a3072610231dda5a5"
+      "sha256": "3cd0592ead1d374c546b046030c8378e7693f279f1ffe350d7d3d360530ad1a4"
     },
     {
       "path": "04_fase-atual/inventario-superficies.md",
@@ -85,17 +85,17 @@
     {
       "path": "STATUS.md",
       "classification": "template-publico",
-      "sha256": "59adb7bcb9aa8dd78b6938ea0ef5153f068c7704939822721adb1e55e3c0aaed"
+      "sha256": "b1154c290f571efb5aa70bd1f8a7e8e3e4500c4e6ca32a977620f6fba71d3f0e"
     },
     {
       "path": "changelog.md",
       "classification": "template-publico",
-      "sha256": "0f0a8d574a930ac249e7fd692ea96c09d9ab6e67926ef662cc24e96e3e741d9e"
+      "sha256": "0a94a79687fd6423db95329277ff40b39ebb0948e80bdb1782fc6c3ed11ce2d2"
     },
     {
       "path": "matriz-de-rastreabilidade.md",
       "classification": "template-publico",
-      "sha256": "d9682796b61a801c3f1d67e0aab1ccc3bdfefbd40ff41f842afc69a1f050ae22"
+      "sha256": "2b455e9b342c580f8b0148418483eca9146635e6a0d35c74ea3e6d9848ed5e15"
     },
     {
       "path": "05_entregas/fase-2/evidencias/t2-19/ACEITE-T2.19.md",
@@ -117,14 +117,14 @@
     {
       "path": "05_entregas/fase-2/evidencias/t2-22/ACEITE-T2.22.md",
       "classification": "aceite",
-      "sha256": "34579055978fb1ee8bc370e9f17414a8ae8b36fcdfdf8c87448209d17c0b1486"
+      "sha256": "a6d55da4a98f57bce17bc1942099cf407a23c3a795d384cde4a6ee52f32ffd47"
     }
   ],
   "revision": {
     "date": "2026-12-02",
     "kind": "aceite",
-    "authorizedBy": "Paulo Romeiro (champion) — 'Continuar'",
-    "sourceCommit": "T2.22 concluída em 02/12/2026 (preview 0.0.240/2891ccd, caso vermelho provado na tela)",
+    "authorizedBy": "Paulo Romeiro (champion) — 'Aceito'",
+    "sourceCommit": "T2.22 concluída e aceita em 02/12/2026 (preview 0.0.240/2891ccd)",
     "taskCount": 23
   }
 }
