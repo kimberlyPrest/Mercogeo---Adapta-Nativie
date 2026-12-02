@@ -1,3 +1,13 @@
+## 2026-12-02 — T2.20 concluída (solução técnica multi-item)
+
+- `dimensioning_runs` criada pela migration 0064 — a coleção que a SPEC-2-003 previa e que **não existia** em nenhuma das 63 migrations aplicadas.
+- Solução = conjunto ordenado de itens (composição + versão + justificativa de seleção, 10–1000 caracteres).
+- O servidor decide o que entra: versão homologada **e** vigente em data civil de Brasília, mesma família, sem repetição; a versão é **relida na gravação**.
+- Grava sempre `rascunho`; confirmar é T2.7 e congelar é T2.9 — a tela não promete o que não existe.
+- Aba **Dimensionamento** no card da oportunidade (C8/D-UX-01: aba, não item de menu).
+- Provas reais: 201 cria, 200 atualiza o **mesmo** rascunho, `GET` reabre com snapshot; 400 `justification_invalid`; 409 `family_mismatch`. 442/442 testes.
+- `composition_fixtures` segue como emenda aberta da T2.4.
+
 ## 2026-12-02 — T2.4 concluída (homologar composição)
 
 - `POST /backend/v1/compositions/homologate` e `GET /backend/v1/compositions/usable`, que a SPEC-2-002 exigia e o código não tinha.
