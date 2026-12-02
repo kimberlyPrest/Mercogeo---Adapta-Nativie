@@ -14,7 +14,6 @@ import {
   type UsableCompositionResponse,
 } from '@/services/compositions'
 import { getUnits, type UnitRecord } from '@/services/units'
-import { getReferenceCases, type ReferenceCaseListItem } from '@/services/referenceCases'
 import { getTechSheets, type TechSheetParameter, type TechSheetRecord } from '@/services/techSheets'
 import { getErrorMessage } from '@/lib/pocketbase/errors'
 import { hasPermission } from '@/lib/auth/permissions'
@@ -101,11 +100,7 @@ export default function CompositionLibrary() {
   const [homologateErro, setHomologateErro] = useState<(HomologateError & { id: string }) | null>(
     null,
   )
-  // Caso de referência que fundamenta a homologação, por versão escolhida.
-  // O vínculo é explícito: o schema não liga composição a caso (ver recibo).
-  const [casoEscolhido, setCasoEscolhido] = useState<Record<string, string>>({})
-  const [casosPorVersao, setCasosPorVersao] = useState<Record<string, ReferenceCaseListItem[]>>({})
-  const [casosErro, setCasosErro] = useState<string | null>(null)
+
 
   useEffect(() => {
     let active = true
@@ -121,7 +116,6 @@ export default function CompositionLibrary() {
     }
   }, [])
 
-  const loadCompositionsRef = useRef<(items: CompositionListItem[]) => void>(() => undefined)
 
   const loadCompositions = useCallback(async () => {
     setIsLoadingCompositions(true)
@@ -129,7 +123,6 @@ export default function CompositionLibrary() {
       const result = await getCompositions()
       setCompositions(result.items)
       setCompositionLoadError(null)
-      loadCompositionsRef.current(result.items)
     } catch (error: unknown) {
       setCompositionLoadError(getErrorMessage(error))
     } finally {
@@ -205,28 +198,6 @@ export default function CompositionLibrary() {
       setIsLoadingUsable(false)
     }
   }, [])
-
-  // Casos de referência das versões em rascunho. Só os aprovados servem para
-  // homologar; os demais aparecem para explicar o que falta.
-  const loadCasos = useCallback(async (versoes: CompositionListItem[]) => {
-    const alvos = versoes.filter((v) => v.status === 'rascunho')
-    if (alvos.length === 0) return
-    const acumulado: Record<string, ReferenceCaseListItem[]> = {}
-    let falhou = false
-    for (const versao of alvos) {
-      try {
-        const resultado = await getReferenceCases(versao.code, versao.version)
-        acumulado[versao.id] = resultado.items
-      } catch {
-        falhou = true
-        acumulado[versao.id] = []
-      }
-    }
-    setCasosPorVersao(acumulado)
-    setCasosErro(falhou ? 'Não foi possível listar os casos de referência de alguma versão.' : null)
-  }, [])
-
-  loadCompositionsRef.current = loadCasos
 
   useEffect(() => {
     void loadCompositions()
@@ -341,12 +312,12 @@ export default function CompositionLibrary() {
       compositionForm.catalog_item_id,
     )
 
-  const handleHomologate = async (id: string, referenceCaseId: string) => {
+  const handleHomologate = async (id: string) => {
     setHomologatingId(id)
     setHomologateErro(null)
     setCompositionInfo(null)
     try {
-      const result = await homologateComposition(id, referenceCaseId)
+      const result = await homologateComposition(id)
       const extra = result.previousInactivated
         ? ` A versão ${result.previousInactivated.version} foi inativada.`
         : ''
@@ -637,10 +608,8 @@ export default function CompositionLibrary() {
                     {composition.status === 'rascunho' && canManageCompositions && (
                       <button
                         type="button"
-                        onClick={() =>
-                          void handleHomologate(composition.id, casoEscolhido[composition.id] ?? '')
-                        }
-                        disabled={homologatingId !== null || !casoEscolhido[composition.id]}
+                        onClick={() => void handleHomologate(composition.id)}
+                        disabled={homologatingId !== null}
                         className="min-h-[44px] rounded-lg border border-mg-brand bg-mg-surface px-4 text-sm font-semibold text-mg-brand-strong hover:bg-mg-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-mg-brand disabled:opacity-60"
                       >
                         {homologatingId === composition.id ? 'Homologando…' : 'Homologar'}
@@ -649,68 +618,11 @@ export default function CompositionLibrary() {
                   </div>
                 </div>
                 {composition.status === 'rascunho' && canManageCompositions && (
-                  <div className="mt-2 w-full">
-                    <label
-                      className="block text-[12px] font-semibold text-mg-ink"
-                      htmlFor={`caso-${composition.id}`}
-                    >
-                      Caso de referência que fundamenta a homologação
-                    </label>
-                    {(() => {
-                      const casos = casosPorVersao[composition.id] ?? []
-                      const aprovados = casos.filter((c) => c.status === 'aprovado')
-                      if (casos.length === 0) {
-                        return (
-                          <p className="mt-1 text-[12px] text-mg-warn" role="status">
-                            Nenhum caso de referência registrado para {composition.code} v
-                            {composition.version}. Registre e execute a conferência em Administração
-                            → Modelos de orçamento antes de homologar.
-                          </p>
-                        )
-                      }
-                      if (aprovados.length === 0) {
-                        return (
-                          <p className="mt-1 text-[12px] text-mg-warn" role="status">
-                            Os casos desta versão ainda não estão aprovados (
-                            {casos.map((c) => `${c.label}: ${c.status}`).join('; ')}). Homologar
-                            exige a conferência aprovada.
-                          </p>
-                        )
-                      }
-                      return (
-                        <select
-                          id={`caso-${composition.id}`}
-                          value={casoEscolhido[composition.id] ?? ''}
-                          onChange={(event) =>
-                            setCasoEscolhido((atual) => ({
-                              ...atual,
-                              [composition.id]: event.target.value,
-                            }))
-                          }
-                          className={`${inputBase} ${inputOk} max-w-xl`}
-                        >
-                          <option value="">Selecione o caso aprovado…</option>
-                          {aprovados.map((caso) => (
-                            <option key={caso.id} value={caso.id}>
-                              {caso.label} (
-                              {caso.origem === 'proposta_real'
-                                ? 'proposta real'
-                                : 'planilha de teste'}
-                              )
-                              {caso.last_run_at
-                                ? ` — conferido em ${caso.last_run_at.slice(0, 10)}`
-                                : ''}
-                            </option>
-                          ))}
-                        </select>
-                      )
-                    })()}
-                    {casosErro && (
-                      <p className="mt-1 text-[12px] text-mg-crit" role="alert">
-                        {casosErro}
-                      </p>
-                    )}
-                  </div>
+                  <p className="mt-2 text-[12px] text-mg-muted">
+                    Homologar exige contrato completo e a fixture registrada (
+                    {composition.fixtureRef || 'sem fixture'}). A versão só aparece como
+                    utilizável depois de homologada.
+                  </p>
                 )}
                 {homologateErro && homologateErro.id === composition.id && (
                   <div
