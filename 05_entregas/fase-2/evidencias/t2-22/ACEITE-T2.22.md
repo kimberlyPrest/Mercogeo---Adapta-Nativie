@@ -160,11 +160,23 @@ parcelas visível na mesma linha.
 solução da oportunidade voltou para `geotecnia`/`COMP-TESTE-01`, conferida por
 rota. O rastreio de abertura/fechamento foi preservado como evidência do CA-2-15.
 
-## O que falta para fechar a task
+## ACEITE HUMANO — 02/12/2026
 
-1. **Teste humano do Paulo** — card de oportunidade → aba Dimensionamento → painel abaixo do construtor de solução.
-2. **Ligar o guard em T2.7/T2.9** quando essas rotas existirem. Gancho pronto: `derivePendencies` + `summarizePendencies` → 409 com a lista.
-3. Massa sintética para o caso vermelho na tela.
+**Paulo Romeiro (champion) aprovou a task em 02/12/2026**, após conferir o painel
+na aba Dimensionamento e a prova do caso vermelho com massa sintética.
+
+Estado no momento do aceite: preview **0.0.240/`2891ccd`**, QA PASS, **480/480**
+testes, `tsc --noEmit` limpo, massa sintética já removida pela 0067 e ambiente
+restaurado.
+
+## O que segue aberto (não bloqueia a T2.22)
+
+1. **Ligar o guard em T2.7/T2.9** quando essas rotas existirem. Gancho pronto:
+   `derivePendencies` + `summarizePendencies` → 409 com a lista. A T2.22 entrega o
+   guard provado; as ações que ele vai bloquear pertencem às duas tasks seguintes.
+2. `GET /compositions/{id}`, `POST /compositions/simulate` e
+   `GET /dimensioning/selftest` em 400 por `require` local — herdado, tratamento
+   à parte (ver abaixo).
 
 ## Herdado, não bloqueia esta task
 
