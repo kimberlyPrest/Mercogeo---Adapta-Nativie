@@ -20,7 +20,7 @@
     {
       "path": "04_fase-atual/fase.md",
       "classification": "fase-atual",
-      "sha256": "5b6cb1233c166ade90c8a3b7a60d463396d0807f2017d77c5c3e88ba23d29c82"
+      "sha256": "86788aca18f3c948b727628fdc8cf459ac039e0f229679a24ad47de0de1ce5f3"
     },
     {
       "path": "04_fase-atual/inventario-superficies.md",
@@ -85,17 +85,17 @@
     {
       "path": "STATUS.md",
       "classification": "template-publico",
-      "sha256": "72704bb2e4b83d1b043f034aa7e00157477caca10262d99f3e338a0ddfe8dc81"
+      "sha256": "931c46e66c736eb3654b6e2e9e88072ac2990ff8ac7e6742f0848a6f0c7ff9eb"
     },
     {
       "path": "changelog.md",
       "classification": "template-publico",
-      "sha256": "929f36c633062048e5937c83d0e7e324bbb1e11d391db7e01f0319822353c485"
+      "sha256": "556080cd555302397510ebcc26393f00edd8031952ab38e9ce397b4b46a4e663"
     },
     {
       "path": "matriz-de-rastreabilidade.md",
       "classification": "template-publico",
-      "sha256": "4dde24099ba928b0e0ae635b04294402f48cf3cd8eea1b99d3a4157b2cf3c202"
+      "sha256": "d2337166b9ed48fb51c8f4b4d4f9aa8165f2b0afefe77637196ff6ad2764f465"
     },
     {
       "path": "05_entregas/fase-2/evidencias/t2-19/ACEITE-T2.19.md",
@@ -109,13 +109,17 @@
     {
       "path": "05_entregas/fase-2/evidencias/t2-20/ACEITE-T2.20.md",
       "sha256": "e9307b65e37870e48d66e26e4c8bcba159747f7412be63f8c795b6600b96ba5b"
+    },
+    {
+      "path": "05_entregas/fase-2/evidencias/t2-21/ACEITE-T2.21.md",
+      "sha256": "10a9ffa5098671d56fc7f532e102a3baf4658450bf32ebd74abd1ff302a7bffe"
     }
   ],
   "revision": {
     "date": "2026-12-01",
     "kind": "aceite",
     "authorizedBy": "Paulo Romeiro (champion) — 'Fazer o fechamento'",
-    "sourceCommit": "T2.20 concluída em 02/12/2026 (preview 0.0.229/6c43c85)",
-    "taskCount": 21
+    "sourceCommit": "T2.21 concluída em 02/12/2026 (preview 0.0.230/85c5048)",
+    "taskCount": 22
   }
 }
