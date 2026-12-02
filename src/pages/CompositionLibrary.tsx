@@ -98,15 +98,13 @@ export default function CompositionLibrary() {
   const [usableError, setUsableError] = useState<string | null>(null)
   const [isLoadingUsable, setIsLoadingUsable] = useState(true)
   const [homologatingId, setHomologatingId] = useState<string | null>(null)
-  const [homologateErro, setHomologateErro] = useState<
-    (HomologateError & { id: string }) | null
-  >(null)
+  const [homologateErro, setHomologateErro] = useState<(HomologateError & { id: string }) | null>(
+    null,
+  )
   // Caso de referência que fundamenta a homologação, por versão escolhida.
   // O vínculo é explícito: o schema não liga composição a caso (ver recibo).
   const [casoEscolhido, setCasoEscolhido] = useState<Record<string, string>>({})
-  const [casosPorVersao, setCasosPorVersao] = useState<Record<string, ReferenceCaseListItem[]>>(
-    {},
-  )
+  const [casosPorVersao, setCasosPorVersao] = useState<Record<string, ReferenceCaseListItem[]>>({})
   const [casosErro, setCasosErro] = useState<string | null>(null)
 
   useEffect(() => {
@@ -191,11 +189,25 @@ export default function CompositionLibrary() {
     }
   }, [])
 
-  // T2.4: só o que o servidor considera utilizável. A tela não recalcula
-  // vigência nem estado — se ela decidisse por conta própria, um dia divergiria.
-  // Casos de referência disponíveis para as versões listadas. Só os aprovados
-  // servem para homologar; os demais aparecem como pendentes/reprovados para a
-  // pessoa entender o que falta, e não como opção válida.
+  // T2.4: só o que o servidor considera utilizável. Declarado ANTES dos efeitos
+  // que o usam — usar `const` antes da declaração derruba a árvore inteira
+  // (TDZ: ReferenceError em tempo de execução, o app inteiro fica vazio).
+  const loadUsable = useCallback(async () => {
+    setIsLoadingUsable(true)
+    try {
+      const result = await getUsableCompositions()
+      setUsable(result)
+      setUsableError(null)
+    } catch (error: unknown) {
+      setUsable(null)
+      setUsableError(getErrorMessage(error))
+    } finally {
+      setIsLoadingUsable(false)
+    }
+  }, [])
+
+  // Casos de referência das versões em rascunho. Só os aprovados servem para
+  // homologar; os demais aparecem para explicar o que falta.
   const loadCasos = useCallback(async (versoes: CompositionListItem[]) => {
     const alvos = versoes.filter((v) => v.status === 'rascunho')
     if (alvos.length === 0) return
@@ -215,20 +227,6 @@ export default function CompositionLibrary() {
   }, [])
 
   loadCompositionsRef.current = loadCasos
-
-  const loadUsable = useCallback(async () => {
-    setIsLoadingUsable(true)
-    try {
-      const result = await getUsableCompositions()
-      setUsable(result)
-      setUsableError(null)
-    } catch (error: unknown) {
-      setUsable(null)
-      setUsableError(getErrorMessage(error))
-    } finally {
-      setIsLoadingUsable(false)
-    }
-  }, [])
 
   useEffect(() => {
     void loadCompositions()
@@ -357,8 +355,8 @@ export default function CompositionLibrary() {
       )
       await Promise.all([loadCompositions(), loadUsable()])
     } catch (error: unknown) {
-      // O servidor devolve o que falta (campo ou caso de referência). Mostrar
-      // "erro ao homologar" sem isso obrigaria a pessoa a adivinhar a causa.
+      // O servidor devolve o que falta. "Erro ao homologar" sem isso obrigaria
+      // a pessoa a adivinhar a causa.
       const detalhe = (error as { response?: { data?: HomologateError } })?.response?.data
       if (detalhe && detalhe.reason) {
         setHomologateErro({ ...detalhe, id })
@@ -526,8 +524,6 @@ export default function CompositionLibrary() {
               Nenhuma versão utilizável hoje
               {usable?.family ? ` em ${usable.family}` : ''}.
             </p>
-            {/* Ausência tem causa; dizer "nenhuma" sem o motivo faz a pessoa
-                procurar defeito onde não há. */}
             {usable && usable.outOfWindow.length > 0 ? (
               <ul className="mt-2 space-y-1 text-[12px] text-mg-muted">
                 {usable.outOfWindow.map((item) => (
@@ -543,8 +539,8 @@ export default function CompositionLibrary() {
               </ul>
             ) : (
               <p className="mt-1 text-[12px] text-mg-muted">
-                Nenhuma versão homologada nesta família. Homologue um rascunho abaixo; a
-                homologação exige o caso de referência aprovado.
+                Nenhuma versão homologada nesta família. Homologue um rascunho abaixo; a homologação
+                exige o caso de referência aprovado.
               </p>
             )}
           </div>
@@ -572,8 +568,8 @@ export default function CompositionLibrary() {
                 <p className="mt-1 text-[12px] text-mg-muted">
                   {item.referenceCase && item.referenceCase.status === 'aprovado' ? (
                     <>
-                      Caso de referência <strong className="text-mg-brand">{item.referenceCase.label}</strong>{' '}
-                      aprovado
+                      Caso de referência{' '}
+                      <strong className="text-mg-brand">{item.referenceCase.label}</strong> aprovado
                       {item.referenceCase.lastRunAt ? ` em ${item.referenceCase.lastRunAt}` : ''}.
                     </>
                   ) : (
@@ -610,153 +606,153 @@ export default function CompositionLibrary() {
           <div className="space-y-2" aria-label="Versões de composição salvas">
             {compositions.map((composition) => (
               <React.Fragment key={composition.id}>
-              <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-mg-line bg-mg-surface-2 p-3.5">
-                <div className="min-w-0">
-                  <p className="text-[13px] font-semibold text-mg-ink">
-                    {composition.code} · v{composition.version} ·{' '}
-                    <span className="font-normal text-mg-muted">{composition.family}</span>
-                  </p>
-                  <p className="text-[12px] text-mg-muted">
-                    {composition.outputUnit} · {composition.inputsCount} insumo(s) ·{' '}
-                    {composition.resourcesCount} recurso(s) · vigência {composition.validFrom} a{' '}
-                    {composition.validUntil} · fonte: {composition.source}
-                  </p>
-                </div>
-                <div className="flex shrink-0 items-center gap-2">
-                  <span
-                    className={`inline-block shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold ${
-                      composition.status === 'homologado'
-                        ? 'bg-mg-brand-soft text-mg-brand'
-                        : composition.status === 'inativo'
-                          ? 'bg-mg-surface-2 text-mg-muted'
-                          : 'bg-mg-warn-bg text-mg-warn'
-                    }`}
-                  >
-                    {composition.status === 'homologado'
-                      ? 'HOMOLOGADO'
-                      : composition.status === 'inativo'
-                        ? 'INATIVO'
-                        : 'RASCUNHO'}
-                  </span>
-                  {composition.status === 'rascunho' && canManageCompositions && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        void handleHomologate(composition.id, casoEscolhido[composition.id] ?? '')
-                      }
-                      disabled={
-                        homologatingId !== null || !casoEscolhido[composition.id]
-                      }
-                      aria-describedby={`homologate-hint-${composition.id}`}
-                      className="min-h-[44px] rounded-lg border border-mg-brand bg-mg-surface px-4 text-sm font-semibold text-mg-brand-strong hover:bg-mg-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-mg-brand disabled:opacity-60"
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-mg-line bg-mg-surface-2 p-3.5">
+                  <div className="min-w-0">
+                    <p className="text-[13px] font-semibold text-mg-ink">
+                      {composition.code} · v{composition.version} ·{' '}
+                      <span className="font-normal text-mg-muted">{composition.family}</span>
+                    </p>
+                    <p className="text-[12px] text-mg-muted">
+                      {composition.outputUnit} · {composition.inputsCount} insumo(s) ·{' '}
+                      {composition.resourcesCount} recurso(s) · vigência {composition.validFrom} a{' '}
+                      {composition.validUntil} · fonte: {composition.source}
+                    </p>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-2">
+                    <span
+                      className={`inline-block shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold ${
+                        composition.status === 'homologado'
+                          ? 'bg-mg-brand-soft text-mg-brand'
+                          : composition.status === 'inativo'
+                            ? 'bg-mg-surface-2 text-mg-muted'
+                            : 'bg-mg-warn-bg text-mg-warn'
+                      }`}
                     >
-                      {homologatingId === composition.id ? 'Homologando…' : 'Homologar'}
-                    </button>
-                  )}
-                </div>
-              </div>
-              {composition.status === 'rascunho' && canManageCompositions && (
-                <div className="mt-2 w-full">
-                  <label
-                    className="block text-[12px] font-semibold text-mg-ink"
-                    htmlFor={`caso-${composition.id}`}
-                  >
-                    Caso de referência que fundamenta a homologação
-                  </label>
-                  {(() => {
-                    const casos = casosPorVersao[composition.id] ?? []
-                    const aprovados = casos.filter((c) => c.status === 'aprovado')
-                    if (casos.length === 0) {
-                      return (
-                        <p className="mt-1 text-[12px] text-mg-warn" role="status">
-                          Nenhum caso de referência registrado para {composition.code} v
-                          {composition.version}. Registre e execute a conferência em
-                          Administração → Modelos de orçamento antes de homologar.
-                        </p>
-                      )
-                    }
-                    if (aprovados.length === 0) {
-                      return (
-                        <p className="mt-1 text-[12px] text-mg-warn" role="status">
-                          Os casos desta versão ainda não estão aprovados (
-                          {casos.map((c) => `${c.label}: ${c.status}`).join('; ')}). Homologar
-                          exige a conferência aprovada.
-                        </p>
-                      )
-                    }
-                    return (
-                      <select
-                        id={`caso-${composition.id}`}
-                        value={casoEscolhido[composition.id] ?? ''}
-                        onChange={(event) =>
-                          setCasoEscolhido((atual) => ({
-                            ...atual,
-                            [composition.id]: event.target.value,
-                          }))
+                      {composition.status === 'homologado'
+                        ? 'HOMOLOGADO'
+                        : composition.status === 'inativo'
+                          ? 'INATIVO'
+                          : 'RASCUNHO'}
+                    </span>
+                    {composition.status === 'rascunho' && canManageCompositions && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          void handleHomologate(composition.id, casoEscolhido[composition.id] ?? '')
                         }
-                        className={`${inputBase} ${inputOk} max-w-xl`}
+                        disabled={homologatingId !== null || !casoEscolhido[composition.id]}
+                        className="min-h-[44px] rounded-lg border border-mg-brand bg-mg-surface px-4 text-sm font-semibold text-mg-brand-strong hover:bg-mg-brand-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-mg-brand disabled:opacity-60"
                       >
-                        <option value="">Selecione o caso aprovado…</option>
-                        {aprovados.map((caso) => (
-                          <option key={caso.id} value={caso.id}>
-                            {caso.label} ({caso.origem === 'proposta_real' ? 'proposta real' : 'planilha de teste'})
-                            {caso.last_run_at ? ` — conferido em ${caso.last_run_at.slice(0, 10)}` : ''}
-                          </option>
+                        {homologatingId === composition.id ? 'Homologando…' : 'Homologar'}
+                      </button>
+                    )}
+                  </div>
+                </div>
+                {composition.status === 'rascunho' && canManageCompositions && (
+                  <div className="mt-2 w-full">
+                    <label
+                      className="block text-[12px] font-semibold text-mg-ink"
+                      htmlFor={`caso-${composition.id}`}
+                    >
+                      Caso de referência que fundamenta a homologação
+                    </label>
+                    {(() => {
+                      const casos = casosPorVersao[composition.id] ?? []
+                      const aprovados = casos.filter((c) => c.status === 'aprovado')
+                      if (casos.length === 0) {
+                        return (
+                          <p className="mt-1 text-[12px] text-mg-warn" role="status">
+                            Nenhum caso de referência registrado para {composition.code} v
+                            {composition.version}. Registre e execute a conferência em Administração
+                            → Modelos de orçamento antes de homologar.
+                          </p>
+                        )
+                      }
+                      if (aprovados.length === 0) {
+                        return (
+                          <p className="mt-1 text-[12px] text-mg-warn" role="status">
+                            Os casos desta versão ainda não estão aprovados (
+                            {casos.map((c) => `${c.label}: ${c.status}`).join('; ')}). Homologar
+                            exige a conferência aprovada.
+                          </p>
+                        )
+                      }
+                      return (
+                        <select
+                          id={`caso-${composition.id}`}
+                          value={casoEscolhido[composition.id] ?? ''}
+                          onChange={(event) =>
+                            setCasoEscolhido((atual) => ({
+                              ...atual,
+                              [composition.id]: event.target.value,
+                            }))
+                          }
+                          className={`${inputBase} ${inputOk} max-w-xl`}
+                        >
+                          <option value="">Selecione o caso aprovado…</option>
+                          {aprovados.map((caso) => (
+                            <option key={caso.id} value={caso.id}>
+                              {caso.label} (
+                              {caso.origem === 'proposta_real'
+                                ? 'proposta real'
+                                : 'planilha de teste'}
+                              )
+                              {caso.last_run_at
+                                ? ` — conferido em ${caso.last_run_at.slice(0, 10)}`
+                                : ''}
+                            </option>
+                          ))}
+                        </select>
+                      )
+                    })()}
+                    {casosErro && (
+                      <p className="mt-1 text-[12px] text-mg-crit" role="alert">
+                        {casosErro}
+                      </p>
+                    )}
+                  </div>
+                )}
+                {homologateErro && homologateErro.id === composition.id && (
+                  <div
+                    className="mt-2 rounded-[10px] border border-mg-crit-line bg-mg-crit-bg p-3 text-[12px] text-mg-crit"
+                    role="alert"
+                    aria-live="assertive"
+                  >
+                    <p className="font-semibold">{homologateErro.error}</p>
+                    {homologateErro.missing && homologateErro.missing.length > 0 && (
+                      <ul className="mt-1.5 list-disc pl-4">
+                        {homologateErro.missing.map((campo) => (
+                          <li key={campo.field}>
+                            {campo.label}
+                            {campo.reason === 'invalid_value'
+                              ? ' — valor inválido'
+                              : campo.reason === 'unit_not_homologado'
+                                ? ' — unidade não homologada'
+                                : campo.reason === 'too_long'
+                                  ? ' — texto longo demais'
+                                  : ' — não informado'}
+                          </li>
                         ))}
-                      </select>
-                    )
-                  })()}
-                  {casosErro && (
-                    <p className="mt-1 text-[12px] text-mg-crit" role="alert">
-                      {casosErro}
-                    </p>
-                  )}
-                </div>
-              )}
-              {homologateErro && homologateErro.id === composition.id && (
-                <div
-                  className="mt-2 rounded-[10px] border border-mg-crit-line bg-mg-crit-bg p-3 text-[12px] text-mg-crit"
-                  role="alert"
-                  aria-live="assertive"
-                >
-                  <p className="font-semibold">{homologateErro.error}</p>
-                  {homologateErro.missing && homologateErro.missing.length > 0 && (
-                    <ul className="mt-1.5 list-disc pl-4">
-                      {homologateErro.missing.map((campo) => (
-                        <li key={campo.field}>
-                          {campo.label}
-                          {campo.reason === 'invalid_value'
-                            ? ' — valor inválido'
-                            : campo.reason === 'unit_not_homologado'
-                              ? ' — unidade não homologada'
-                              : campo.reason === 'too_long'
-                                ? ' — texto longo demais'
-                                : ' — não informado'}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  {homologateErro.cases && homologateErro.cases.length > 0 && (
-                    <ul className="mt-1.5 list-disc pl-4">
-                      {homologateErro.cases.map((caso) => (
-                        <li key={caso.id}>
-                          {caso.label} — {caso.status === 'reprovado' ? 'reprovado' : 'não executado'}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  {homologateErro.reason === 'reference_case_absent' && (
-                    <p className="mt-1.5">
-                      Registre o caso em Administração → Modelos de orçamento → painel de
-                      conferência, e execute a conferência antes de homologar.
-                    </p>
-                  )}
-                </div>
-              )}
-              <p id={`homologate-hint-${composition.id}`} className="sr-only">
-                A homologação exige contrato completo e caso de referência aprovado na versão
-                exata.
-              </p>
+                      </ul>
+                    )}
+                    {homologateErro.cases && homologateErro.cases.length > 0 && (
+                      <ul className="mt-1.5 list-disc pl-4">
+                        {homologateErro.cases.map((caso) => (
+                          <li key={caso.id}>
+                            {caso.label} —{' '}
+                            {caso.status === 'reprovado' ? 'reprovado' : 'não executado'}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {homologateErro.reason === 'reference_case_absent' && (
+                      <p className="mt-1.5">
+                        Registre o caso em Administração → Modelos de orçamento, painel de
+                        conferência, e execute a conferência antes de homologar.
+                      </p>
+                    )}
+                  </div>
+                )}
               </React.Fragment>
             ))}
           </div>
