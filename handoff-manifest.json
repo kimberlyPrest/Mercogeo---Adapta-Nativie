@@ -20,7 +20,7 @@
     {
       "path": "04_fase-atual/fase.md",
       "classification": "fase-atual",
-      "sha256": "3cd0592ead1d374c546b046030c8378e7693f279f1ffe350d7d3d360530ad1a4"
+      "sha256": "ae81928991feb3067094ef3b18564859cd1337d64fc16498c6c022259a7a48c6"
     },
     {
       "path": "04_fase-atual/inventario-superficies.md",
@@ -78,33 +78,9 @@
       "sha256": "85ddf0f35e14108713bdfb89a2ff38fe9c56ab03e5b54cb57b73d17e83b694b0"
     },
     {
-      "path": "CLAUDE.md",
-      "classification": "template-publico",
-      "sha256": "3781d0792bb2040bec0a5f21d7756433e30aea4db6ea33719619c4ce8d0091ac"
-    },
-    {
-      "path": "STATUS.md",
-      "classification": "template-publico",
-      "sha256": "b1154c290f571efb5aa70bd1f8a7e8e3e4500c4e6ca32a977620f6fba71d3f0e"
-    },
-    {
-      "path": "changelog.md",
-      "classification": "template-publico",
-      "sha256": "0a94a79687fd6423db95329277ff40b39ebb0948e80bdb1782fc6c3ed11ce2d2"
-    },
-    {
-      "path": "matriz-de-rastreabilidade.md",
-      "classification": "template-publico",
-      "sha256": "2b455e9b342c580f8b0148418483eca9146635e6a0d35c74ea3e6d9848ed5e15"
-    },
-    {
       "path": "05_entregas/fase-2/evidencias/t2-19/ACEITE-T2.19.md",
       "classification": "evidencia",
       "sha256": "6578a59e5b4fd52c7a829c2e53b67a242a9baf58903c29dc8eee842b877bf5d8"
-    },
-    {
-      "path": "05_entregas/fase-2/evidencias/t2-4/ACEITE-T2.4.md",
-      "sha256": "6efc6539b921c007719201dd9d94a88fe3722dfd593006300b30301df6b2a955"
     },
     {
       "path": "05_entregas/fase-2/evidencias/t2-20/ACEITE-T2.20.md",
@@ -118,13 +94,42 @@
       "path": "05_entregas/fase-2/evidencias/t2-22/ACEITE-T2.22.md",
       "classification": "aceite",
       "sha256": "a6d55da4a98f57bce17bc1942099cf407a23c3a795d384cde4a6ee52f32ffd47"
+    },
+    {
+      "path": "05_entregas/fase-2/evidencias/t2-4/ACEITE-T2.4.md",
+      "sha256": "6efc6539b921c007719201dd9d94a88fe3722dfd593006300b30301df6b2a955"
+    },
+    {
+      "path": "05_entregas/fase-2/evidencias/t2-6/ACEITE-T2.6.md",
+      "classification": "aceite",
+      "sha256": "ab11e9d3ae92f8c3abf9d630e8d74ca86f0119eadf717a4a6ed6afe0e8bf3245"
+    },
+    {
+      "path": "CLAUDE.md",
+      "classification": "template-publico",
+      "sha256": "3781d0792bb2040bec0a5f21d7756433e30aea4db6ea33719619c4ce8d0091ac"
+    },
+    {
+      "path": "STATUS.md",
+      "classification": "template-publico",
+      "sha256": "e8241d1b86ed199515f4b34d32431606b6b20d4cae2d1b0a2ca8e36af04a4c16"
+    },
+    {
+      "path": "changelog.md",
+      "classification": "template-publico",
+      "sha256": "a3a0109def22c3169fbb1a358d188f718d87beda8e67b0ac6d32976eb7eb5e0d"
+    },
+    {
+      "path": "matriz-de-rastreabilidade.md",
+      "classification": "template-publico",
+      "sha256": "83c35647603591ee33699cb7562fb31af3610458aff2b2323bf0f8ea362962c7"
     }
   ],
   "revision": {
-    "date": "2026-12-02",
+    "date": "2026-12-04",
     "kind": "aceite",
-    "authorizedBy": "Paulo Romeiro (champion) — 'Aceito'",
-    "sourceCommit": "T2.22 concluída e aceita em 02/12/2026 (preview 0.0.240/2891ccd)",
-    "taskCount": 23
+    "authorizedBy": "Paulo Romeiro (champion) — 'Agora funcionou'",
+    "sourceCommit": "T2.6 concluída e aceita em 04/12/2026 (preview 0.0.255/061a607)",
+    "taskCount": 24
   }
 }
