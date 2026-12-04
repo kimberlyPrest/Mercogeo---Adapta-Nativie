@@ -1,3 +1,16 @@
+## 2026-12-04 — T2.6 concluída (calcular caso homologado mostrando a origem)
+
+- **O servidor calcula, a tela mostra.** O motor decimal da T2.5 roda embutido no hook (`POST /backend/v1/dimensioning/calculate`) e o painel só envia os valores e exibe o resultado com a memória. Calcular também no cliente daria dois motores — e duas respostas possíveis para a mesma composição.
+- Painel **Cálculo da solução** na aba Dimensionamento: um campo por entrada **do snapshot da solução** (o contrato que foi escolhido, não o cadastro atual), botão **Calcular**, resultado em destaque e **Ver memória (N passos)**.
+- A memória traz **valor e unidade de cada operando** com a origem: `area = 1000 m2 · 1.5 = 1.5` → `1500 m2`. Rodapé com bruto, precisão, arredondamento e aviso de arredondamento intermediário.
+- **Ausência nunca vira zero**: `400 input_missing` com o nome do campo. Composição sem fórmula no snapshot → `200 com aviso`, nunca um zero disfarçado.
+- Decimal exato (`0.1 + 0.2 = 0.30`), inteiro escalado. Versão vencida responde **409** pelo guard da T2.22.
+- **🐛 Defeito de leitura corrigido**: a unidade adimensional `1` grudava no número e lia-se `1.5 = 1.51`. `rotuloValor()` omite unidade `1` e vazia. Nenhum teste pegaria — só o print.
+- Migration **0070** cria `DEMO-T26-CALCULO` porque a `COMP-TESTE-01` do ambiente tem `formula_ast` no formato antigo (`op`/`args`) e `precision` como texto livre: a rota recusa com mensagem legível em vez de vazar erro do motor. **Pendência de dado**, não de código — a real precisa de nova versão.
+- **Três barreiras de acesso em série** impediram a prova na tela: fixture apontando para usuário apagado pela 0046, regra da 0052 sem exceção para prova, e **os 5 hooks reafirmando `ehDono || ehTime`** em código, ignorando a exceção de RLS (o hook de cálculo ainda exigia permissão do módulo `biblioteca`). Corrigidas nas 0072/0073/0074 + patch dos hooks.
+- **Lições registradas**: (1) liberar a `listRule` não abre nada se o hook reafirmar a regra — acesso em dois lugares exige correção nos dois; (2) testar com a conta que é **dona** do registro é não testar — só quando o dono da fixture passou a ser conta separada e a conta de teste virou não-dona o defeito apareceu; (3) mensagem de erro que manda procurar no lugar errado é defeito do produto.
+- **496/496**, tsc limpo, preview **0.0.255/`061a607`**, QA PASS. **ACEITE DO PAULO em 04/12/2026** ("Agora funcionou", com a própria conta no preview). Fase em **23/37**.
+
 ## 2026-12-02 — T2.22 concluída (pendências antes de confirmar ou congelar)
 
 - Pendência **derivada do estado** a cada leitura, nunca cadastrada: cadastrada vira fantasma e trava a confirmação para sempre. A coleção `dimensioning_pendencies` (migration **0065**, aditiva) guarda apenas `opened_at`, `owner` e `closed_at` — o que o estado não sabe sozinho (RNF-05).
