@@ -1,3 +1,15 @@
+## 2026-12-07 — T2.8 concluída (ajuste de valor com nova revisão obrigatória)
+
+- **Append-only de verdade**: `dimensioning_adjustments` (migration **0076**) guarda `original_value` e `new_value` em campos separados; o cálculo do motor nunca é sobrescrito. Ajuste que substitui cálculo é memória que mente — e o CA-2-06 pede justamente a comparação original/novo/motivo/autor/data.
+- **A regra que dá sentido à task**: ajustar um valor **CONFIRMADO** invalida a confirmação. Volta a `rascunho`, `confirm_version` sobe e a assinatura antiga deixa de valer. Provado: confirmar (v1→2) → ajustar 1500→1550 (**2→3**, `confirmacaoInvalidada: true`) → confirmar com v2 → **409 `stale_solution`** → confirmar com v3 → OK.
+- Sem essa regra o sistema teria o pior defeito possível: **"confirmado" no banco enquanto o conteúdo já era outro**.
+- Valores em **texto decimal**, nunca float: o motor da T2.5 usa decimal escalado, e `2.10` como ponto flutuante reintroduziria o erro de arredondamento que aquela task eliminou.
+- **Negativas provadas**: 401 sem token; 400 `reason_invalid` / `path_invalid` / `value_invalid` (vírgula) / `value_unchanged` / `path_not_found`; 403 `forbidden_role` (Comercial não ajusta); 409 `frozen`.
+- **Na tela**: painel "Ajustar este valor" com o calculado ao lado; botão só habilita com valor diferente, decimal válido e motivo de 10–1000. Registrar → `1500.00` riscado → **1525.00 m2** + "o valor calculado foi preservado na memória".
+- **🐛 Duas armadilhas de plataforma**: (1) `skip_file_delete` de um hook quebra o `apply_changes` com `"file not found on pod"` e o erro persiste — recriar o arquivo, aplicar para reconciliar, apagar de novo; (2) **404 intermitente de rota recém-criada** — bisecção em 5 versões (mínima, +formato, +acesso, +leitura, +escrita) mostrou todos os blocos funcionando: era implantação incompleta, não código. **Regra: refazer o `apply_changes` antes de suspeitar do código.**
+- **Armadilha de migration**: índice em `created` exige `AutodateField` declarado — coleção criada por migration não herda o campo do sistema (`no such column: created`).
+- **496/496**, tsc limpo, preview **0.0.271/`b5d1f49`**, QA PASS. **ACEITE DO PAULO em 07/12/2026** ("Deu certo o teste"). Fase em **25/37**.
+
 ## 2026-12-04 — T2.7 concluída (confirmação técnica da versão calculada)
 
 - **Confirmar é o ato do Engenheiro que assume o cálculo** — não é "salvar" nem aprovação automática. A rota exige justificativa de 20–2000 caracteres, grava quem confirmou e quando, e **congela a memória** em `confirm_memory`.
