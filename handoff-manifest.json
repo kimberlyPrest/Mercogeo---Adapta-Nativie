@@ -20,7 +20,7 @@
     {
       "path": "04_fase-atual/fase.md",
       "classification": "fase-atual",
-      "sha256": "87e671562e86c8e08803505118149b3edbad768493ebb25f16457ad02844947a"
+      "sha256": "9df13d5fdf64d59c637147bee120d15c5bb7ec57190e81d61e141105e478ee2e"
     },
     {
       "path": "04_fase-atual/inventario-superficies.md",
@@ -110,6 +110,11 @@
       "sha256": "61f9b46864df5f17c40e197a4a7661fcbab7468cd8ebaedbd4024d8ff9911024"
     },
     {
+      "path": "05_entregas/fase-2/evidencias/t2-8/ACEITE-T2.8.md",
+      "classification": "aceite",
+      "sha256": "9f5652af8fd79d9d8f39e661cb34aa2ecd3e78a6aaaf3b13bcec346e1a97952b"
+    },
+    {
       "path": "CLAUDE.md",
       "classification": "template-publico",
       "sha256": "3781d0792bb2040bec0a5f21d7756433e30aea4db6ea33719619c4ce8d0091ac"
@@ -117,24 +122,24 @@
     {
       "path": "STATUS.md",
       "classification": "template-publico",
-      "sha256": "fbe8d4d87205582fb7cd376c3b337f9c64bf3b165709fd3668b529f07e02a3e5"
+      "sha256": "16346e6d1f0a96a3cf889fef465246dbf04cb729e56b96bd3be1524e808e1e00"
     },
     {
       "path": "changelog.md",
       "classification": "template-publico",
-      "sha256": "0afe370cfdd00092f375ac689f8e7213a904ab8d7c003b2ebf4e26e696166552"
+      "sha256": "01d0f0dbfd4792b8d29481a7df24ef8ee94f0feb61220254d05907639d7b446c"
     },
     {
       "path": "matriz-de-rastreabilidade.md",
       "classification": "template-publico",
-      "sha256": "e4b99de24b4d1f14ac041ca1fb3ab31a12e085ecc89799057bf97318146b4598"
+      "sha256": "5d128ffbfefb02d3d239ed0d4425ca34fa07bbdcddd64e01de27abfdfe6be171"
     }
   ],
   "revision": {
-    "date": "2026-12-04",
+    "date": "2026-12-07",
     "kind": "aceite",
-    "authorizedBy": "Paulo Romeiro (champion) — 'O teste foi confirmado!'",
-    "sourceCommit": "T2.7 concluída e aceita em 04/12/2026 (preview 0.0.258/f162730)",
-    "taskCount": 25
+    "authorizedBy": "Paulo Romeiro (champion) — 'Deu certo o teste.'",
+    "sourceCommit": "T2.8 concluída e aceita em 07/12/2026 (preview 0.0.271/b5d1f49)",
+    "taskCount": 26
   }
 }
