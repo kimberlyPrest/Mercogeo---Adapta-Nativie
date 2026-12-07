@@ -1,3 +1,15 @@
+## 2026-12-04 — T2.7 concluída (confirmação técnica da versão calculada)
+
+- **Confirmar é o ato do Engenheiro que assume o cálculo** — não é "salvar" nem aprovação automática. A rota exige justificativa de 20–2000 caracteres, grava quem confirmou e quando, e **congela a memória** em `confirm_memory`.
+- **🔴 Bloqueio encontrado antes de publicar:** o cálculo da T2.6 **não persistia a memória**. A T2.7 confirma o que o engenheiro *viu*; sem isso restavam duas saídas ruins — recalcular no aceite (confirmar número que ninguém viu) ou aceitar sem memória (aprovação implícita, proibida pela SPEC). Resolvido: o cálculo grava `confirm_memory` no rascunho e **sobe `confirm_version`**.
+- **Ordem das recusas:** perfil `403` → formato `400` → **concorrência `409 stale_solution`** → pendências `409` (CA-2-15) → estado `409`.
+- O `stale_solution` é o coração do REG-P2-003: entre abrir a tela e clicar, alguém pode ter trocado um item — e confirmar o que ninguém viu é pior do que recusar. A mensagem traz os dois números: "você viu a versão 1, a atual é 2".
+- Migration **0075** (aditiva/idempotente): `confirmed_at`, `confirmed_by`, `confirm_reason`, `confirm_version`, `confirm_memory`.
+- **Provado no backend**: 401 sem token; 400 `justification_invalid` e `expected_version_required`; 409 `stale_solution`; caminho feliz → `confirmed: true`, `version: 2`; reconfirmar → `no_draft`.
+- **Provado NA TELA**: painel "Confirmar tecnicamente" com versão, contador de caracteres e botão que só habilita quando a justificativa é válida; confirmar → `Solução confirmada tecnicamente.` e `status: confirmado` no banco; solução alterada → o `stale_solution` visível.
+- **🐛 Defeito só visível na tela:** ao confirmar, o painel-filho desmontava e **apagava o aviso de sucesso** — o banco gravava certo e o usuário via a tela voltar ao início sem prova. Corrigido subindo o estado para o pai (0.0.258). Segundo defeito desta família em dois dias: o dado certo e a tela calada.
+- **496/496**, tsc limpo, preview **0.0.258/`f162730`**, código na `main` (PR #18 → `b1e69f3`). **ACEITE DO PAULO em 04/12/2026.** Fase em **24/37**.
+
 ## 2026-12-04 — T2.6 concluída (calcular caso homologado mostrando a origem)
 
 - **O servidor calcula, a tela mostra.** O motor decimal da T2.5 roda embutido no hook (`POST /backend/v1/dimensioning/calculate`) e o painel só envia os valores e exibe o resultado com a memória. Calcular também no cliente daria dois motores — e duas respostas possíveis para a mesma composição.
