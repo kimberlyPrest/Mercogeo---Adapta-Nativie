@@ -20,7 +20,7 @@
     {
       "path": "04_fase-atual/fase.md",
       "classification": "fase-atual",
-      "sha256": "ae81928991feb3067094ef3b18564859cd1337d64fc16498c6c022259a7a48c6"
+      "sha256": "87e671562e86c8e08803505118149b3edbad768493ebb25f16457ad02844947a"
     },
     {
       "path": "04_fase-atual/inventario-superficies.md",
@@ -105,6 +105,11 @@
       "sha256": "ab11e9d3ae92f8c3abf9d630e8d74ca86f0119eadf717a4a6ed6afe0e8bf3245"
     },
     {
+      "path": "05_entregas/fase-2/evidencias/t2-7/ACEITE-T2.7.md",
+      "classification": "aceite",
+      "sha256": "61f9b46864df5f17c40e197a4a7661fcbab7468cd8ebaedbd4024d8ff9911024"
+    },
+    {
       "path": "CLAUDE.md",
       "classification": "template-publico",
       "sha256": "3781d0792bb2040bec0a5f21d7756433e30aea4db6ea33719619c4ce8d0091ac"
@@ -112,24 +117,24 @@
     {
       "path": "STATUS.md",
       "classification": "template-publico",
-      "sha256": "e8241d1b86ed199515f4b34d32431606b6b20d4cae2d1b0a2ca8e36af04a4c16"
+      "sha256": "fbe8d4d87205582fb7cd376c3b337f9c64bf3b165709fd3668b529f07e02a3e5"
     },
     {
       "path": "changelog.md",
       "classification": "template-publico",
-      "sha256": "a3a0109def22c3169fbb1a358d188f718d87beda8e67b0ac6d32976eb7eb5e0d"
+      "sha256": "0afe370cfdd00092f375ac689f8e7213a904ab8d7c003b2ebf4e26e696166552"
     },
     {
       "path": "matriz-de-rastreabilidade.md",
       "classification": "template-publico",
-      "sha256": "83c35647603591ee33699cb7562fb31af3610458aff2b2323bf0f8ea362962c7"
+      "sha256": "e4b99de24b4d1f14ac041ca1fb3ab31a12e085ecc89799057bf97318146b4598"
     }
   ],
   "revision": {
     "date": "2026-12-04",
     "kind": "aceite",
-    "authorizedBy": "Paulo Romeiro (champion) — 'Agora funcionou'",
-    "sourceCommit": "T2.6 concluída e aceita em 04/12/2026 (preview 0.0.255/061a607)",
-    "taskCount": 24
+    "authorizedBy": "Paulo Romeiro (champion) — 'O teste foi confirmado!'",
+    "sourceCommit": "T2.7 concluída e aceita em 04/12/2026 (preview 0.0.258/f162730)",
+    "taskCount": 25
   }
 }
