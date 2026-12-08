@@ -20,7 +20,7 @@
     {
       "path": "04_fase-atual/fase.md",
       "classification": "fase-atual",
-      "sha256": "4b5c4ed1f2d25119e1e8891384ffabb35817c66056285c0f596e0e668d123d38"
+      "sha256": "bab61bc22bc3ee0607a1960d0006ed5adc7de8faf905d667312833752901d363"
     },
     {
       "path": "04_fase-atual/inventario-superficies.md",
@@ -132,7 +132,7 @@
     {
       "path": "STATUS.md",
       "classification": "template-publico",
-      "sha256": "aea8aacc5915592ea6e0a95383ab040c8d4d03a7233577715a527db779dac1c4"
+      "sha256": "f18f59ae98e25608d9a13a5e22a4ebb8de12232c523d000fc5291958f89ba19b"
     },
     {
       "path": "changelog.md",
@@ -142,14 +142,19 @@
     {
       "path": "matriz-de-rastreabilidade.md",
       "classification": "template-publico",
-      "sha256": "2c2e123398e8be2273c33c207a75dbd3616c0ed08634e51d681b1e916c2be22d"
+      "sha256": "956d5210b94d2eb3af45728e3fddde079eed068e2eed38f8a44a88f78d21942f"
+    },
+    {
+      "path": "05_entregas/fase-2/evidencias/t2-23/ACEITE-T2.23.md",
+      "classification": "evidencia",
+      "sha256": "70e504c19a311bb93be295bf595bf81d9dfc3adda4ed595e0fabf6a09d6431c5"
     }
   ],
   "revision": {
     "date": "2026-12-08",
     "kind": "aceite",
-    "authorizedBy": "Paulo Romeiro (champion) — 'Tudo certo, podemos seguir'",
-    "sourceCommit": "T2.10 completa (clone + reconfirmar) em 08/12/2026 (preview 0.0.296/e9788ed)",
-    "taskCount": 28
+    "authorizedBy": "Paulo Romeiro (champion) — 'a entrega dos csvs no mesmo download para facilitar a conferencia'",
+    "sourceCommit": "T2.23 concluída e aceita em 08/12/2026 (preview 0.0.307/b977bcc)",
+    "taskCount": 29
   }
 }
