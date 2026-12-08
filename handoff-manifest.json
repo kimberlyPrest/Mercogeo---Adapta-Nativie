@@ -20,7 +20,7 @@
     {
       "path": "04_fase-atual/fase.md",
       "classification": "fase-atual",
-      "sha256": "6867b522085362d5090091bba31c3155410d01f89ca29c8a8498beb46c0676a4"
+      "sha256": "4b5c4ed1f2d25119e1e8891384ffabb35817c66056285c0f596e0e668d123d38"
     },
     {
       "path": "04_fase-atual/inventario-superficies.md",
@@ -80,7 +80,7 @@
     {
       "path": "05_entregas/fase-2/evidencias/t2-10/ACEITE-T2.10.md",
       "classification": "aceite",
-      "sha256": "8f7dbd444efb2e07faf00da5a90eff0502f1c26b2b5d547693b0e53b927bb1f9"
+      "sha256": "8d35d1005fc0fa0dbb1106c39d7bf17a71fceee1f3636648ff7b7c71e3ea89cb"
     },
     {
       "path": "05_entregas/fase-2/evidencias/t2-19/ACEITE-T2.19.md",
@@ -132,7 +132,7 @@
     {
       "path": "STATUS.md",
       "classification": "template-publico",
-      "sha256": "aa25df5108d2af076b714c11caf54eee2ec43543c7157f55587d934f3e46dfba"
+      "sha256": "aea8aacc5915592ea6e0a95383ab040c8d4d03a7233577715a527db779dac1c4"
     },
     {
       "path": "changelog.md",
@@ -142,14 +142,14 @@
     {
       "path": "matriz-de-rastreabilidade.md",
       "classification": "template-publico",
-      "sha256": "8ddd135edf625bdc019391c4a0ea9a436f6b6c3609a79ee36368668f5c5a93ef"
+      "sha256": "2c2e123398e8be2273c33c207a75dbd3616c0ed08634e51d681b1e916c2be22d"
     }
   ],
   "revision": {
     "date": "2026-12-08",
     "kind": "aceite",
-    "authorizedBy": "Paulo Romeiro (champion) — 'O teste confirmou a mensagem de texto'",
-    "sourceCommit": "T2.10 concluída e aceita em 08/12/2026 (preview 0.0.290/bb59b27)",
+    "authorizedBy": "Paulo Romeiro (champion) — 'Tudo certo, podemos seguir'",
+    "sourceCommit": "T2.10 completa (clone + reconfirmar) em 08/12/2026 (preview 0.0.296/e9788ed)",
     "taskCount": 28
   }
 }

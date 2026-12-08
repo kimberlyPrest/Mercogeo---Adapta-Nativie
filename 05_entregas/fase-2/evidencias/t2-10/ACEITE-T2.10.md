@@ -2,7 +2,7 @@
 
 **Data:** 08/12/2026 · **SPEC:** SPEC-2-004 · **CA-2-08; UX-F2-004**
 **Provas:** GREEN-P2-004B / REG-P2-004 + UX-004-CLONAR
-**Preview:** 0.0.290 (`bb59b27`) · QA PASS · **515/515** testes locais
+**Preview/Produção:** 0.0.296 (`e9788ed`) · QA PASS · **518/518** testes locais
 
 ---
 
@@ -189,3 +189,77 @@ mensagem — `status: rascunho`, `clonedFrom: nklj64cdidex5ri`, `confirmVersion:
 3. `COMP-TESTE-01` real não calcula (formula_ast antigo) — pendência de cadastro.
 4. `GET /compositions/{id}`, `POST /compositions/simulate` e
    `/dimensioning/selftest` seguem em 400 por `require` local — herdado.
+
+---
+
+# Complemento: a ação de reconfirmar (0.0.292–0.296)
+
+A primeira entrega deixou a lista de reconfirmações visível mas **sem ação**.
+O Paulo pediu o complemento: *"Vamos completar a T2.10 e depois seguir para a
+T2.23"*. `POST /backend/v1/dimensioning/reconfirm` fecha isso.
+
+## A fonte é obrigatória, e é o ponto
+
+A SPEC exige *"reconfirmação demanda autor/data e **fonte nova válida**"*.
+
+**"Eu conferi" não é informação auditável.** Daqui a seis meses, sem a fonte,
+ninguém sabe o que foi conferido nem contra o que. Se bastasse um checkbox, o
+clone viraria o mesmo problema do original — um estado "conferido" que ninguém
+consegue auditar.
+
+A rota recusa fonte com menos de 10 caracteres (`400 source_invalid`) e grava
+`confirmedBy`, `confirmedAt` e `source` no item.
+
+## Duas coisas que NÃO se reconfirmam
+
+| Item | Por quê |
+|---|---|
+| **custo** | a SPEC o mantém **fora da Fase 2**. Fica **visível** (o silêncio faria parecer aprovado) mas **não bloqueia** — bloquear para sempre algo fora do escopo desta fase travaria o fluxo técnico por um item que ninguém pode resolver ainda. Recusa `409 out_of_phase`. |
+| item **`stale`** | aponta algo errado (composição vencida ou não homologada). Isso **corrige-se**, não se reconfirma: aceitar transformaria "está errado" em "está ok". Recusa `409 stale_item`. |
+
+## O guard aprendeu as duas exceções
+
+`reconfirmacao_aberta` agora ignora `kind === 'custo'` e `status === 'conferido'`.
+Sem a segunda, a ação não teria efeito nenhum: o usuário faria o trabalho e a
+tela não mudaria. Três testes travam os três estados.
+
+## Provas — 10/10 no servidor real
+
+```
+OK  sem token -> 401
+OK  fonte curta -> 400 source_invalid
+OK  campo inexistente -> 404 item_not_found
+OK  reconfirmar custo -> 409 out_of_phase
+OK  reconfirmar documento -> 200        pendingBlocking: 2
+OK  reconfirmar de novo -> idempotente
+OK  reconfirmar prazo -> 200
+OK  reconfirmar premissa -> 200
+OK  nenhuma reconfirmacao bloqueia mais   kinds=['parametro_ausente']
+OK  a pendencia restante e de calculo (esperado no clone)
+```
+
+A última é a leitura honesta: depois de reconfirmar o que dava, **o clone
+continua bloqueado por `parametro_ausente`** — ele nasceu sem cálculo. Está
+certo: falta calcular e confirmar.
+
+## Prova na tela (0.0.294, conta não-dona)
+
+```
+root: 47307 · errs: []
+botao "Reconfirmar este item": presente · 4 itens pendentes
+```
+
+Fluxo executado: abrir o item → escrever a fonte → **Registrar reconfirmação**:
+
+```
+antes:  4 pendentes
+depois: documento "conferido"
+        fonte "Contrato revisado em 08/12/2026, clausula 4.2"
+        contador "2 pendentes"
+```
+
+## ACEITE DO COMPLEMENTO — 08/12/2026
+
+> "Tudo certo, podemos seguir."
+
+**T2.10 completa e fechada.** 28/37.
