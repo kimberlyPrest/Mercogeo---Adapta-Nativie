@@ -20,7 +20,7 @@
     {
       "path": "04_fase-atual/fase.md",
       "classification": "fase-atual",
-      "sha256": "6f9db9c41e62a358afe03d36b37e8770922dcc08b538f689f16537bb8e287d4e"
+      "sha256": "6867b522085362d5090091bba31c3155410d01f89ca29c8a8498beb46c0676a4"
     },
     {
       "path": "04_fase-atual/inventario-superficies.md",
@@ -78,6 +78,11 @@
       "sha256": "85ddf0f35e14108713bdfb89a2ff38fe9c56ab03e5b54cb57b73d17e83b694b0"
     },
     {
+      "path": "05_entregas/fase-2/evidencias/t2-10/ACEITE-T2.10.md",
+      "classification": "aceite",
+      "sha256": "8f7dbd444efb2e07faf00da5a90eff0502f1c26b2b5d547693b0e53b927bb1f9"
+    },
+    {
       "path": "05_entregas/fase-2/evidencias/t2-19/ACEITE-T2.19.md",
       "classification": "evidencia",
       "sha256": "6578a59e5b4fd52c7a829c2e53b67a242a9baf58903c29dc8eee842b877bf5d8"
@@ -127,24 +132,24 @@
     {
       "path": "STATUS.md",
       "classification": "template-publico",
-      "sha256": "a0959f2158161dba80d2dfd37ef59a67e4c53eb8d114c1cb794dd646e6c9096a"
+      "sha256": "aa25df5108d2af076b714c11caf54eee2ec43543c7157f55587d934f3e46dfba"
     },
     {
       "path": "changelog.md",
       "classification": "template-publico",
-      "sha256": "480ec8cc32f735edb8e43911b76d997a82c13181540d8ea8cdf17aa1ced080ec"
+      "sha256": "a79328197b981134f0098470a7a42e57cdff30478b4e95300f94b35d6d244824"
     },
     {
       "path": "matriz-de-rastreabilidade.md",
       "classification": "template-publico",
-      "sha256": "f80cda11d5a76535d0c7a178e4751dd8133e9f56c3e40396db66a0127320a25b"
+      "sha256": "8ddd135edf625bdc019391c4a0ea9a436f6b6c3609a79ee36368668f5c5a93ef"
     }
   ],
   "revision": {
     "date": "2026-12-08",
     "kind": "aceite",
-    "authorizedBy": "Paulo Romeiro (champion) — 'Testei e funcionou'",
-    "sourceCommit": "T2.9 concluída e aceita em 08/12/2026 (preview 0.0.282/a046dbb)",
-    "taskCount": 27
+    "authorizedBy": "Paulo Romeiro (champion) — 'O teste confirmou a mensagem de texto'",
+    "sourceCommit": "T2.10 concluída e aceita em 08/12/2026 (preview 0.0.290/bb59b27)",
+    "taskCount": 28
   }
 }
