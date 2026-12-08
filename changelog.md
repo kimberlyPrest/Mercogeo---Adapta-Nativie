@@ -1,3 +1,14 @@
+## 2026-12-08 — T2.9 concluída (congelar versão reconfirmada sem pendências)
+
+- **`frozen_snapshot` é cópia, não referência** (CA-2-07): grava itens, composições, memória do cálculo, ajustes com autor/data e quem confirmou. Homologar uma v2 depois não muda o documento — se apontasse para o catálogo vivo, o registro do que foi aprovado deixaria de ser verdade.
+- **Idempotência provada por hash**: congelar de novo devolve o mesmo `frozen_at` e o mesmo conteúdo, sem regravar. Regravar criaria um segundo "momento do congelamento" para o mesmo conteúdo.
+- **9 recusas ordenadas**: 403 perfil → 400 → 404 → 403 dado → 409 `no_solution` → 409 `not_confirmed` → 409 `stale_solution` → 409 `pendencies_block` → 200 idempotente. Assinatura antes de pendências: se a versão é outra, avaliar pendências de um conteúdo que ninguém viu responde a pergunta errada.
+- **`readOnly` vem do servidor**, não é decidido na tela.
+- **Não existe descongelar, e é de propósito**: congelar responde "o que estava aprovado no dia da decisão"; reabrir apagaria essa resposta e o histórico não se recupera. A SPEC desenha `clone` ("nova versão de resultado preserva anterior") — é a T2.10.
+- **🔴 Dois defeitos de raiz caíram**: (1) a rota de pendências lia `run.input_values`, campo que **nada grava e que não existe** na coleção → `canConfirm: false` para sempre → congelar seria impossível; corrigido derivando os valores de `confirm_memory` (`informado === null` fica fora — ausência não vira zero); (2) **cada rota escolhia um run diferente** da mesma oportunidade — leitura por `-updated` preferindo rascunho, congelamento por `-created` preferindo confirmado; com 6 runs a tela mostrou v2 e o servidor respondeu "a atual é 12". **Achado pelo teste do Paulo.** Regra única: **a mais recente por `created`, sem preferência por status**.
+- **Lição de prova**: minhas provas passavam porque recalculavam na mesma requisição. Não conferir `runCount` esconde a divergência entre o que a tela lê e o que a ação escreve.
+- **13/13 provas** no servidor real; preview **0.0.282/`a046dbb`**, QA PASS. **ACEITE DO PAULO em 08/12/2026.** Fase em **26/37**.
+
 ## 2026-12-07 — T2.8 concluída (ajuste de valor com nova revisão obrigatória)
 
 - **Append-only de verdade**: `dimensioning_adjustments` (migration **0076**) guarda `original_value` e `new_value` em campos separados; o cálculo do motor nunca é sobrescrito. Ajuste que substitui cálculo é memória que mente — e o CA-2-06 pede justamente a comparação original/novo/motivo/autor/data.

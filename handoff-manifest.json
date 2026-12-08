@@ -20,7 +20,7 @@
     {
       "path": "04_fase-atual/fase.md",
       "classification": "fase-atual",
-      "sha256": "9df13d5fdf64d59c637147bee120d15c5bb7ec57190e81d61e141105e478ee2e"
+      "sha256": "6f9db9c41e62a358afe03d36b37e8770922dcc08b538f689f16537bb8e287d4e"
     },
     {
       "path": "04_fase-atual/inventario-superficies.md",
@@ -115,6 +115,11 @@
       "sha256": "9f5652af8fd79d9d8f39e661cb34aa2ecd3e78a6aaaf3b13bcec346e1a97952b"
     },
     {
+      "path": "05_entregas/fase-2/evidencias/t2-9/ACEITE-T2.9.md",
+      "classification": "aceite",
+      "sha256": "31c13ae0b34503cea7bf8c321e07a2407771a71ac5d53c50a2452a7726bc416e"
+    },
+    {
       "path": "CLAUDE.md",
       "classification": "template-publico",
       "sha256": "3781d0792bb2040bec0a5f21d7756433e30aea4db6ea33719619c4ce8d0091ac"
@@ -122,24 +127,24 @@
     {
       "path": "STATUS.md",
       "classification": "template-publico",
-      "sha256": "16346e6d1f0a96a3cf889fef465246dbf04cb729e56b96bd3be1524e808e1e00"
+      "sha256": "a0959f2158161dba80d2dfd37ef59a67e4c53eb8d114c1cb794dd646e6c9096a"
     },
     {
       "path": "changelog.md",
       "classification": "template-publico",
-      "sha256": "01d0f0dbfd4792b8d29481a7df24ef8ee94f0feb61220254d05907639d7b446c"
+      "sha256": "480ec8cc32f735edb8e43911b76d997a82c13181540d8ea8cdf17aa1ced080ec"
     },
     {
       "path": "matriz-de-rastreabilidade.md",
       "classification": "template-publico",
-      "sha256": "5d128ffbfefb02d3d239ed0d4425ca34fa07bbdcddd64e01de27abfdfe6be171"
+      "sha256": "f80cda11d5a76535d0c7a178e4751dd8133e9f56c3e40396db66a0127320a25b"
     }
   ],
   "revision": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "kind": "aceite",
-    "authorizedBy": "Paulo Romeiro (champion) — 'Deu certo o teste.'",
-    "sourceCommit": "T2.8 concluída e aceita em 07/12/2026 (preview 0.0.271/b5d1f49)",
-    "taskCount": 26
+    "authorizedBy": "Paulo Romeiro (champion) — 'Testei e funcionou'",
+    "sourceCommit": "T2.9 concluída e aceita em 08/12/2026 (preview 0.0.282/a046dbb)",
+    "taskCount": 27
   }
 }
