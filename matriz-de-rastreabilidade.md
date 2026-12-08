@@ -2,7 +2,7 @@
 
 > **Regenerada em 26/11/2026** a partir da tabela Tasks de `04_fase-atual/fase.md` (fonte de verdade, regra de precedência).
 > A versão anterior (revisão Kim 20/10/2026) estava defasada: 30/36 linhas "bloqueada", sem a T2.37 e com
-> definições antigas (T2.33/T2.11). Status agora espelham a fase: **26/37** concluídas (atualizada em 08/12 com a T2.9).
+> definições antigas (T2.33/T2.11). Status agora espelham a fase: **27/37** concluídas (atualizada em 08/12 com a T2.10).
 
 | ID | Task | Dono | SPEC | Critérios | Contrato (resumo) | Prova | Evidência esperada | Pré-condições | Status |
 |---|---|---|---|---|---|---|---|---|---|
