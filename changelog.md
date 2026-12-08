@@ -1,3 +1,13 @@
+## 2026-12-08 — T2.10 concluída (clonar para novo rascunho)
+
+- **O clone não herda aprovação** (CA-2-08): não copia `confirmed_at/by`, `confirm_reason`, `confirm_memory` nem `frozen_*`; `confirm_version` volta a 0. Copia só o conteúdo técnico. Se a assinatura viajasse junto, alguém congelaria de novo reaproveitando a aprovação de ontem para um conteúdo não conferido hoje.
+- **Reconfirmações nascem todas pendentes**: custo (marcado "fora da Fase 2"), documento, prazo, premissa. O guard da T2.22 bloqueia (`canConfirm: false`). O `stale` das composições é verificado item por item contra `valid_until`.
+- **`clone_key` única** com índice único parcial: mesma chave devolve o mesmo `runId`; outra oportunidade dá 409. Na tela a chave é derivada do caso, não aleatória por clique — clique duplo é inofensivo.
+- **O clone não carrega o guard**: nasce bloqueado com o que ele mesmo grava; quem lê é a T2.22. `cloneSemAprovacao.test.ts` (12 testes) verifica que a criação não seta nenhum campo de assinatura.
+- **14/14 provas** no backend, incluindo `canConfirm: false` com 1 bloqueante.
+- **🐛 Terceira queda de tela com QA verde** (0.0.289): `getUsableCompositions()` devolve `{items,count,outOfWindow}`, não array — `TypeError: utilizaveis is not iterable` derrubou a árvore com `build`, `tsc` e QA passando os três. **E `?aba=dimensionamento` direto na URL monta vazio**: é preciso abrir pelo Funil e clicar na aba.
+- Tela provada em 0.0.290 (`#root` 35841 bytes, sem exceções). **ACEITE DO PAULO em 08/12/2026.** Fase em **27/37**.
+
 ## 2026-12-08 — T2.9 concluída (congelar versão reconfirmada sem pendências)
 
 - **`frozen_snapshot` é cópia, não referência** (CA-2-07): grava itens, composições, memória do cálculo, ajustes com autor/data e quem confirmou. Homologar uma v2 depois não muda o documento — se apontasse para o catálogo vivo, o registro do que foi aprovado deixaria de ser verdade.
