@@ -20,7 +20,7 @@
     {
       "path": "04_fase-atual/fase.md",
       "classification": "fase-atual",
-      "sha256": "bab61bc22bc3ee0607a1960d0006ed5adc7de8faf905d667312833752901d363"
+      "sha256": "7021a8ab53d719985d70ffa1e21220a8f87ca8322bd5812ba51bcacb808ab067"
     },
     {
       "path": "04_fase-atual/inventario-superficies.md",
@@ -101,6 +101,21 @@
       "sha256": "a6d55da4a98f57bce17bc1942099cf407a23c3a795d384cde4a6ee52f32ffd47"
     },
     {
+      "path": "05_entregas/fase-2/evidencias/t2-23/ACEITE-T2.23.md",
+      "classification": "evidencia",
+      "sha256": "70e504c19a311bb93be295bf595bf81d9dfc3adda4ed595e0fabf6a09d6431c5"
+    },
+    {
+      "path": "05_entregas/fase-2/evidencias/t2-28/ACEITE-T2.28.md",
+      "classification": "aceite",
+      "sha256": "c2172442319de99958e1242acbf27a82499bccf432113414c4452e01f267a05e"
+    },
+    {
+      "path": "05_entregas/fase-2/evidencias/t2-35/ACEITE-T2.35.md",
+      "classification": "aceite",
+      "sha256": "685e805db58362e9be947df7d2388e35af8f1ad925a6c5b7cdb156005e62178c"
+    },
+    {
       "path": "05_entregas/fase-2/evidencias/t2-4/ACEITE-T2.4.md",
       "sha256": "6efc6539b921c007719201dd9d94a88fe3722dfd593006300b30301df6b2a955"
     },
@@ -132,22 +147,17 @@
     {
       "path": "STATUS.md",
       "classification": "template-publico",
-      "sha256": "f18f59ae98e25608d9a13a5e22a4ebb8de12232c523d000fc5291958f89ba19b"
+      "sha256": "6854212718d4b203b466a6ca13e55b235c96e6fbb74b5dead811f1a84d67108a"
     },
     {
       "path": "changelog.md",
       "classification": "template-publico",
-      "sha256": "a79328197b981134f0098470a7a42e57cdff30478b4e95300f94b35d6d244824"
+      "sha256": "568eb61a05de052e39e070ce03501b6a92b802d94d07690d1fbb9b26d45c340a"
     },
     {
       "path": "matriz-de-rastreabilidade.md",
       "classification": "template-publico",
-      "sha256": "956d5210b94d2eb3af45728e3fddde079eed068e2eed38f8a44a88f78d21942f"
-    },
-    {
-      "path": "05_entregas/fase-2/evidencias/t2-23/ACEITE-T2.23.md",
-      "classification": "evidencia",
-      "sha256": "70e504c19a311bb93be295bf595bf81d9dfc3adda4ed595e0fabf6a09d6431c5"
+      "sha256": "c72539155f33e7ac0ee1b67e90a4a8b556b35aadae5ef64c0efff6358950348a"
     }
   ],
   "revision": {
