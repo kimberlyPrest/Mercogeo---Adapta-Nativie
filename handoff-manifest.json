@@ -20,7 +20,7 @@
     {
       "path": "04_fase-atual/fase.md",
       "classification": "fase-atual",
-      "sha256": "7021a8ab53d719985d70ffa1e21220a8f87ca8322bd5812ba51bcacb808ab067"
+      "sha256": "bd28069eed27a4dc28e7993f5adeede660df9d04593ec1a12d4f44e1cf4a5dc9"
     },
     {
       "path": "04_fase-atual/inventario-superficies.md",
@@ -106,6 +106,26 @@
       "sha256": "70e504c19a311bb93be295bf595bf81d9dfc3adda4ed595e0fabf6a09d6431c5"
     },
     {
+      "path": "05_entregas/fase-2/evidencias/t2-24/ACEITE-T2.24.md",
+      "classification": "aceite",
+      "sha256": "9673905948b19a8b9e390e666cb55c1d9fbb9cc793d923b35ae9babd135bea75"
+    },
+    {
+      "path": "05_entregas/fase-2/evidencias/t2-25/ACEITE-T2.25.md",
+      "classification": "aceite",
+      "sha256": "6ba2d69ebf6fc952576b467907ce2381eb54dd5f98982a7a69d262c594439770"
+    },
+    {
+      "path": "05_entregas/fase-2/evidencias/t2-26/ACEITE-T2.26.md",
+      "classification": "aceite",
+      "sha256": "4697f5f0468b1055e9cfb6dd700593408826ef1c784db1debb7c609fde8b1284"
+    },
+    {
+      "path": "05_entregas/fase-2/evidencias/t2-27/ESTADO-T2.27.md",
+      "classification": "aceite",
+      "sha256": "0c23dd6c2e4563034d9e1e500e6b109d3bb207e2a06216d218d01f60515a9e77"
+    },
+    {
       "path": "05_entregas/fase-2/evidencias/t2-28/ACEITE-T2.28.md",
       "classification": "aceite",
       "sha256": "c2172442319de99958e1242acbf27a82499bccf432113414c4452e01f267a05e"
@@ -147,24 +167,23 @@
     {
       "path": "STATUS.md",
       "classification": "template-publico",
-      "sha256": "6854212718d4b203b466a6ca13e55b235c96e6fbb74b5dead811f1a84d67108a"
+      "sha256": "341bb28cb7b36fb8213d787ad308daf6ee69cc7ff9f1b6695d77ad341ceb6fa2"
     },
     {
       "path": "changelog.md",
       "classification": "template-publico",
-      "sha256": "568eb61a05de052e39e070ce03501b6a92b802d94d07690d1fbb9b26d45c340a"
+      "sha256": "014e7baed161b62b58138300300de28f3bd5d7fa1142c23c0c47b67a7c219e6f"
     },
     {
       "path": "matriz-de-rastreabilidade.md",
       "classification": "template-publico",
-      "sha256": "c72539155f33e7ac0ee1b67e90a4a8b556b35aadae5ef64c0efff6358950348a"
+      "sha256": "414821f3bd8bbb7178484e383875c58d4260ad33edb93c06849707a55bc27599"
     }
   ],
   "revision": {
-    "date": "2026-12-08",
+    "date": "2026-12-15",
     "kind": "aceite",
-    "authorizedBy": "Paulo Romeiro (champion) — 'a entrega dos csvs no mesmo download para facilitar a conferencia'",
-    "sourceCommit": "T2.23 concluída e aceita em 08/12/2026 (preview 0.0.307/b977bcc)",
-    "taskCount": 29
+    "authorizedBy": "Paulo Romeiro (champion) — decisão de família piloto, SLA e parecer; T2.27 declarada pendente",
+    "sourceCommand": "fechamento T2.24/T2.25/T2.26 + registro de pendência T2.27"
   }
 }
