@@ -1,3 +1,18 @@
+## 2026-12-16 — T2.11 aceita: a fase chega a 37/37
+
+- **A jornada com oportunidade real foi executada e aceita.** O Paulo percorreu a jornada completa na "Teste task 2.35" e declarou *"Teste executado com sucesso!"*. É a última task de implementação da Fase 2.
+- **As 4 composições da geotecnia foram homologadas por ele** em 16/12 18:39 — nivelamento (célula V2), estaqueamento (V6), preenchimento (S10/T10/V10) e poliureia (V15), todas derivadas da planilha da orçamentária, com a célula de origem declarada na fonte e fixture `PLANILHA-GEOTECNIA-2027-*`.
+- **A solução foi confirmada e congelada:** `2e5hx1qvgabqrdw`, 3 itens (nivelamento 200, estaqueamento 30, preenchimento 200), `confirmVersion: 2`, confirmada por Gustavo às 18:41 e congelada na versão 2 às 18:47:47.
+- **A memória técnica exportou 5 arquivos** (21.100 bytes) com os **4 hashes conferidos por `sha256sum`**, `pendenciasNoCongelamento: []` e recibo registrando `versaoCongelada: 2`.
+- **A planilha entrou só como origem da fórmula e conferência.** Os três casos reais batem com os ASTs como gravados no sistema: 8, 15 e 19 kits; poliureia 2.200 kg.
+- **A jornada obrigou 4 correções de produto**, todas publicadas (0.0.360–0.0.366):
+  - `/compositions/{id}` **não registrava** — `{id}` no mesmo nível de `usable`/`homologate`/`revise` é ambíguo para o roteador do Go e responde 404. Caminho literal próprio `/composition-detail/{id}` resolveu.
+  - `/compositions/simulate` **encerrada sem rota** — nenhuma tela usava e exigiria embutir 25 KB do motor.
+  - **O limite real de anexo é 10 MB, não 25** — o proxy devolve 413 em HTML; a tela agora recusa antes do envio.
+  - **Não existia nenhum caminho para editar um rascunho nem para descartá-lo.** `POST /compositions` dá 409 no item já composto e `/revise` exige `homologado`: corrigir um coeficiente exigia apagar e recriar. Criadas `POST /composition-update-draft` e `POST /composition-discard-draft` (esta com travas: só rascunho, código exato no corpo, auditoria antes de apagar).
+- **8 falhas registradas nominalmente** no recibo, sem correção silenciosa. **Uma permanece ABERTA e é defeito da plataforma Skip:** os anexos da ficha técnica gravam o nome no registro mas o binário nunca entra no storage — **0 de 13**, incluindo um PNG de 105 bytes; 404 por API e por tela, no preview e no interno (`artifacts/defeito-anexos-ficha.md`).
+- **Escopo corrigido pelo Paulo:** eu havia criado 4 "composições de execução" para pendurar os insumos por m². Ele mandou voltar às 4 originais; as inventadas foram descartadas e os 4 itens de catálogo órfãos inativados. Os **48 insumos** seguem no catálogo, homologados, sem vínculo com as composições (o consumo deles é por m² e as composições saem em kits — decisão pendente).
+
 ## 2026-12-16 — T2.27 executada de verdade e T2.29 fechada (36/37)
 
 - **A T2.27 deixou de ser pendência: a recuperação foi executada.** Backup exportado do piloto (payload v7, todos os campos de negócio) e restaurado no projeto **90166** (`teste-isolado-de-projetos-da5a1`): **37/37 registros**, zero erros, **zero diferenças campo a campo**, hash `1df49c37f50d27f1...` idêntico nos dois lados. Recibo **`e7qj7n8vd6kj8ts`** (`restauracao`/`sucesso`/`origin=externa`). O gate foi reaprovado apontando para ele.
