@@ -22,8 +22,8 @@
     {
       "path": "04_fase-atual/fase.md",
       "classification": "fase-atual",
-      "sha256": "3f27b081c0bf87fc6152ac4b75830ea23a86b4420f080b733a00135ddaa86c11",
-      "bytes": 56952
+      "sha256": "cae30b976e95d06ec01f8547c2f5ad179ab0428fbc0bec492885cd6252b09f5b",
+      "bytes": 57236
     },
     {
       "path": "04_fase-atual/inventario-superficies.md",
@@ -101,6 +101,12 @@
       "path": "05_entregas/fase-2/evidencias/t2-11/ACEITE-T2.11.md",
       "bytes": 8747,
       "sha256": "1325410bd379e3db62e4d510751e4725b055661292f42cf2b7757c8b37f2e5aa"
+    },
+    {
+      "path": "05_entregas/fase-2/evidencias/t2-12/ACEITE-T2.12.md",
+      "classification": "template-publico",
+      "bytes": 20120,
+      "sha256": "fd369fbdd2d3d8323cecd671532c5cf876d46f07090653822b2914f0a1ec5709"
     },
     {
       "path": "05_entregas/fase-2/evidencias/t2-19/ACEITE-T2.19.md",
@@ -210,14 +216,14 @@
     {
       "path": "STATUS.md",
       "classification": "template-publico",
-      "sha256": "10a743b9de80c590d11f490a3c644402aa0461a3ee974ab3bb31ddfee49ebc43",
-      "bytes": 32154
+      "sha256": "1bcd952dab77303b99045165e105d670fd7a6065dc692923c84fb72abcbecb43",
+      "bytes": 32288
     },
     {
       "path": "changelog.md",
       "classification": "template-publico",
-      "sha256": "3199ee1289d3d15206d12fe83cbf869f3e94c6dbb83cc2a9223802d327f8b8a4",
-      "bytes": 71522
+      "sha256": "00b014c23e6b7ef743c488a176687209ab8aa85dab9f1779739bc1514484bc61",
+      "bytes": 74006
     },
     {
       "path": "matriz-de-rastreabilidade.md",
@@ -228,8 +234,8 @@
   ],
   "revision": {
     "date": "2026-12-16",
-    "kind": "aceite",
-    "authorizedBy": "Paulo Romeiro (champion) — T2.11 aceita: jornada com oportunidade real, 4 composições da geotecnia homologadas, solução congelada e memória técnica exportada",
-    "sourceCommand": "fechamento T2.11 — 37/37"
+    "kind": "consolidacao",
+    "authorizedBy": "Consolidação da matriz de aceite da Fase 2 (T2.12), por solicitação do Paulo Romeiro",
+    "sourceCommand": "T2.12 — matriz dos 16 CAs"
   }
 }

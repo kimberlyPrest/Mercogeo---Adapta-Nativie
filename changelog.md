@@ -1,3 +1,15 @@
+## 2026-12-16 — T2.12 consolidada: a matriz dos 16 CAs aponta 4 lacunas
+
+- **A cerimônia de aceite foi executada, e o resultado não é um aceite.** Consolidei a matriz integral com esperado/obtido, versão, evidência e aprovador para os 16 critérios originais e os 7 critérios UX aprovados na emenda de 14/10. **12 atendidos · 3 parciais · 1 não atendido.**
+- **CA-2-13 (não atendido) — a lacuna mais séria:** a homologação **não executa fixture assinada na versão exata**. `composition_fixtures` **nunca foi criada** (confirmado: 404 na coleção). O que existe é `fixture_ref` documental mais a conferência contra os três casos reais feita fora do sistema. A SPEC-2-007 exige a execução; a T2.4 registrou a emenda como aberta e nada mudou desde então.
+- **CA-2-12 (parcial):** a **fórmula não é montada pela interface**. O formulário envia `formula_ast: {op:'sum', args:[]}` e a fórmula real foi gravada por rota — as 4 composições da geotecnia tiveram o AST gravado por API, não pela tela. Não há editor de fórmula no bundle (confirmado: `formula_ast` aparece só como campo de envio).
+- **CA-2-11 (parcial):** o critério original exige rota própria por função; a emenda da SPEC-2-006 admitiu índice administrativo provisório, mas **a decisão explícita da Kim sobre a mudança de alcance não está no repositório**. Pelo texto da própria SPEC, sem ela *"o critério original permanece"*.
+- **UX-F2-005 (parcial):** a medição responsiva de **360/768 px** nunca foi feita (navegador da sessão fixo em 1280). Declarada como pendência desde a T2.35, nunca como aprovada.
+- **O que está sólido:** os 12 atendidos incluem os critérios mais difíceis — jornada real com declaração (CA-2-09), congelado imutável (CA-2-07), autorização negada no backend medida em três perfis (CA-2-10), exportação com 4 hashes conferidos (CA-2-16) e pendências bloqueando confirmação (CA-2-15).
+- **Regressão F1 reexecutada:** login/papéis, ficha, baseline, gates, prévia sem preço e recuperação real isolada — sem retrocesso.
+- **K1/K2/K3 não declaradas atingidas**, conforme a SPEC: sem comparabilidade/amostra, não invento medição.
+- **Duas saídas propostas:** (A) implementar `composition_fixtures`, o editor de fórmula e a medição 360/768, obter a decisão da Kim e então consolidar; ou (B) o champion aceitar formalmente as limitações com registro, fechando a fase **com ressalvas nomeadas** — como na Fase 1.
+
 ## 2026-12-16 — T2.11 aceita: a fase chega a 37/37
 
 - **A jornada com oportunidade real foi executada e aceita.** O Paulo percorreu a jornada completa na "Teste task 2.35" e declarou *"Teste executado com sucesso!"*. É a última task de implementação da Fase 2.
