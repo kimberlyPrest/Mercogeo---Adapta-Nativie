@@ -94,7 +94,7 @@ environment : Skip: teste-isolado-de-projetos-da5a1 (projeto 90166)
 
 ## O que este recibo substitui
 
-O gate estava aprovado apoiado em `8y5n7tslgslkjlc`, um recibo que **eu criei** ao implementar a rota da T2.29 para provar que ela funcionava. Tinha `origin=externa` — o que satisfazia a regra do servidor — mas **não correspondia a recuperação nenhuma**. Ficou declarado como inconsistência em `ESTADO-T2.27.md` e agora está resolvido pela prova real.
+O gate estava aprovado apoiado em `8y5n7tslgslkjlc`, um recibo que **eu criei** ao implementar a rota da T2.29 para provar que ela funcionava. Tinha `origin=externa` — o que satisfazia a regra do servidor — mas **não correspondia a recuperação nenhuma**. Ficou declarado como inconsistência no registro de estado que precedeu este aceite (substituído por este documento) e agora está resolvido pela prova real.
 
 O `restore-check` interno do sistema **continua simulado** e continua sem valer como CA-1-13. O que mudou é que agora existe uma prova externa real no lugar dele.
 
