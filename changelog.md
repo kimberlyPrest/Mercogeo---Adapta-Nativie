@@ -1,3 +1,20 @@
+## 2026-12-16 — T2.27 executada de verdade e T2.29 fechada (36/37)
+
+- **A T2.27 deixou de ser pendência: a recuperação foi executada.** Backup exportado do piloto (payload v7, todos os campos de negócio) e restaurado no projeto **90166** (`teste-isolado-de-projetos-da5a1`): **37/37 registros**, zero erros, **zero diferenças campo a campo**, hash `1df49c37f50d27f1...` idêntico nos dois lados. Recibo **`e7qj7n8vd6kj8ts`** (`restauracao`/`sucesso`/`origin=externa`). O gate foi reaprovado apontando para ele.
+- **O recibo de desenvolvimento `8y5n7tslgslkjlc` saiu de uso.** Ele sustentava o gate por inconsistência declarada: tinha `origin=externa` (o que satisfazia a regra do servidor) mas não correspondia a recuperação nenhuma. Era eu quem o havia criado ao implementar a rota da T2.29.
+- **O `restore-check` interno continua simulado** e continua sem valer como CA-1-13. O que mudou é que agora existe prova externa real no lugar dele.
+- **🔴 Três armadilhas do runtime do Skip, medidas — nenhuma delas o QA detecta:**
+  - **`col.fields[i].type` não é string, é FUNÇÃO nativa** (`reflect.methodValueCall`). Toda comparação `tipo === 'json'` dava sempre falso e o campo caía no ramo de texto. A decisão tem de ser pelo **formato do valor**, não pelo schema.
+  - **`record.get()` num campo `json` devolve os BYTES** (`[123,34,...]`), não o objeto. O export gravava esse lixo no backup.
+  - **`getStringSlice()` num campo de TEXTO devolve `['']`** — lista com string vazia. Tratada como "campo de arquivo", **zerou 248 campos** numa importação, e o import reportava sucesso.
+  - A ordem correta é `getString` (UTF-8 certo) → parse → `get` para number/bool. Decodificar os bytes à mão **corrompe acento**: `"Visita técnica"` virava `"Visita tÃcnica"`.
+- **T2.29 fechada:** os três defeitos do gate foram corrigidos e provados no pod — (1) o parecer de limitação não tinha caminho (coleção `baseline_pareceres` + rota; parecer sem limitações é recusado); (2) `baseline_snapshots.listRule` era `created_by = @auth.id` e quem assinava não enxergava a baseline de outro; (3) a recuperação aceitava texto livre — `"ISTO-AQUI-NAO-EXISTE"` passou como CA-1-13 em 14/12.
+- **O defeito que só a prova no pod achou:** `const ref = current.getString('baseline_id')` vinha **vazio** quando a prova era o parecer, e `if (ref)` **pulava a verificação inteira** — o gate se declarava inválido sem nem tentar ler o parecer. Lição: guarda por `if (ref)` esconde o ramo alternativo.
+- **Defeito extra corrigido ao fechar este recibo:** a rota `recovery-proof` exigia `environment` e o gravava só no `audit_logs`; o recibo ficava com `environment: null`. Como a SPEC pede recuperação "em instância **isolada**", o vínculo apontava para uma prova que não dizia onde aconteceu. Migration **0101** cria o campo e o hook grava.
+- **Estado da fase: 34/37 → 36/37.** Faltam a **T2.11** (Engenharia Mercogeo; bloqueada pela T2.29, agora satisfeita) e a **T2.12** (aceite da fase, que depende da T2.11).
+- Versões: 0.0.337/`d7ad59b`, 0.0.338/`efff036`, **0.0.339/`e720289`** (gate aprovado), **0.0.356/`aa321fb`** (ambiente no recibo). Migrations 0099 e 0101. Código PR #25 → `7199da7`.
+- Recibos: `05_entregas/fase-2/evidencias/t2-27/ACEITE-T2.27.md` e `05_entregas/fase-2/evidencias/t2-29/ACEITE-T2.29.md`.
+
 ## 2026-12-15 — T2.24, T2.25 e T2.26 concluídas; T2.27 declarada pendente
 
 - **A família piloto é a geotecnia** (decisão do Paulo Romeiro). A poliureia entra depois, mantida como modelo válido. Critério: a geotecnia tem modelo homologado, caso de referência 8/8 aprovado e as três composições do bloco A separadas.
