@@ -20,7 +20,7 @@
     {
       "path": "04_fase-atual/fase.md",
       "classification": "fase-atual",
-      "sha256": "bd28069eed27a4dc28e7993f5adeede660df9d04593ec1a12d4f44e1cf4a5dc9"
+      "sha256": "490431bc2032fe846a046b8d6987323c07473e9f0485ca9abc0d7c92b4358ca9"
     },
     {
       "path": "04_fase-atual/inventario-superficies.md",
@@ -121,14 +121,19 @@
       "sha256": "4697f5f0468b1055e9cfb6dd700593408826ef1c784db1debb7c609fde8b1284"
     },
     {
-      "path": "05_entregas/fase-2/evidencias/t2-27/ESTADO-T2.27.md",
+      "path": "05_entregas/fase-2/evidencias/t2-27/ACEITE-T2.27.md",
       "classification": "aceite",
-      "sha256": "0c23dd6c2e4563034d9e1e500e6b109d3bb207e2a06216d218d01f60515a9e77"
+      "sha256": "4be3d006c210a04d7f06112d2ca0143fe5cc9075a0e8f387f0afc257fcaf54f4"
     },
     {
       "path": "05_entregas/fase-2/evidencias/t2-28/ACEITE-T2.28.md",
       "classification": "aceite",
       "sha256": "c2172442319de99958e1242acbf27a82499bccf432113414c4452e01f267a05e"
+    },
+    {
+      "path": "05_entregas/fase-2/evidencias/t2-29/ACEITE-T2.29.md",
+      "classification": "aceite",
+      "sha256": "f2ef65d995d2b2a9e78d62564449e746bec139cf78d03a69294d52186e6946c3"
     },
     {
       "path": "05_entregas/fase-2/evidencias/t2-35/ACEITE-T2.35.md",
@@ -167,23 +172,23 @@
     {
       "path": "STATUS.md",
       "classification": "template-publico",
-      "sha256": "341bb28cb7b36fb8213d787ad308daf6ee69cc7ff9f1b6695d77ad341ceb6fa2"
+      "sha256": "8e456f870788f0a17dd37c3cb5cc5eaf85191d741c2e40b905b83ee7120556e2"
     },
     {
       "path": "changelog.md",
       "classification": "template-publico",
-      "sha256": "014e7baed161b62b58138300300de28f3bd5d7fa1142c23c0c47b67a7c219e6f"
+      "sha256": "31d1261da54fd3b49584692af5a0b7e6a573d4f336602c8df16398bdc33dd7e3"
     },
     {
       "path": "matriz-de-rastreabilidade.md",
       "classification": "template-publico",
-      "sha256": "414821f3bd8bbb7178484e383875c58d4260ad33edb93c06849707a55bc27599"
+      "sha256": "f3e4a81105575b4698152fdc9a3c7931a932ede96fa0afac38c67719a08b240c"
     }
   ],
   "revision": {
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "kind": "aceite",
-    "authorizedBy": "Paulo Romeiro (champion) — decisão de família piloto, SLA e parecer; T2.27 declarada pendente",
-    "sourceCommand": "fechamento T2.24/T2.25/T2.26 + registro de pendência T2.27"
+    "authorizedBy": "Paulo Romeiro (champion) — fechamento documental de T2.27 (recuperação real executada) e T2.29 (gate com vínculos verificáveis)",
+    "sourceCommand": "fechamento T2.27 + T2.29 — 36/37"
   }
 }
